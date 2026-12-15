@@ -1,0 +1,59 @@
+{
+  "model": {
+    "input_genes": 1000,
+    "latent_dimensions": 16,
+    "encoder_hidden_dimensions": [
+      128
+    ],
+    "response_head_dimensions": [
+      64
+    ],
+    "dropout": 0.3
+  },
+  "preprocessing": {
+    "transform": "domain-wise low-rank hurdle rank transform",
+    "source_domains": [
+      "GDSC",
+      "CCLE"
+    ],
+    "source_domain_identification": "sample ID begins with CCLE.",
+    "pca_components": 10,
+    "shrinkage": 0.5,
+    "source_fit_rows": "source training split",
+    "target_fit_rows": "unlabeled target adaptation split"
+  },
+  "training": {
+    "vae_steps": 100,
+    "source_steps": 200,
+    "transfer_steps": 200,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "ranking_weight": 0.25,
+    "reconstruction_weight": 0.1,
+    "consistency_weight": 1.0,
+    "source_corruption_weight": 0.5,
+    "mask_probability": 0.1,
+    "gaussian_sd": 0.025,
+    "vae_kl_weight": 0.01,
+    "coral_weight": 2.0,
+    "validate_every": 10
+  },
+  "spatial_consensus": {
+    "neighbors": 30,
+    "components": 10,
+    "neighbor_weight": 0.9,
+    "restart_iterations": 10
+  },
+  "methods": [
+    "coral"
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55
+  ],
+  "checkpoint_selection": "source-domain validation AUROC only",
+  "target_label_policy": "target response and pathology labels are read only by the separate evaluator"
+}
