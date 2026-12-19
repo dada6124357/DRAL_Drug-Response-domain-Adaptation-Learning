@@ -1,0 +1,10 @@
+{
+  "dataset": "E_MTAB_11720",
+  "sample": "A1",
+  "n_spots": 3072,
+  "histology": true,
+  "image_coordinate_scale": 1,
+  "raw_matrix_sha256": "4e4829573a4c248c5ebbb3460cc0d593892945f697dc2c1be05028ec7625e00b",
+  "source": "10.5281/zenodo.7793566",
+  "donor": "Med1712FH xenograft lineage"
+}

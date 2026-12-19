@@ -1,0 +1,9 @@
+category,patients,patient_mean,spots
+SCC and squamous epithelium,10,0.7210051159480122,16103
+Lymphocyte Positive Muscles,1,0.5210377986172984,219
+Lymphocyte Negative Stroma,10,0.46620734063107355,3241
+Non-epithelial,10,0.4229695026459419,8038
+Lymphocyte Positive Stroma,8,0.40663245418498056,2806
+Muscle,4,0.3784474141044732,1190
+Glandular Stroma,2,0.3761523532372009,566
+Artery/Vein,2,0.2894572121270635,16

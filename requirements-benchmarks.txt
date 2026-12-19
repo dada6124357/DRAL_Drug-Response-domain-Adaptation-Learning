@@ -1,0 +1,6 @@
+-r requirements.txt
+imbalanced-learn==0.14.2
+torch-geometric==2.8.1
+networkx==3.6.1
+igraph==1.0.0
+tqdm==4.67.1
