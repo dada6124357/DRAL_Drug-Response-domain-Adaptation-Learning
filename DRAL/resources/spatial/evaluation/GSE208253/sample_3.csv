@@ -1,0 +1,970 @@
+barcode,pathology,author_region
+AAACAATCTACTAGCA-1,Lymphocyte Negative Stroma,nc
+AAACGGTTGCGAACTG-1,Cautery,nc
+AAACTGCTGGCTCCAA-1,SCC,edge
+AAAGACATGAAGTTTA-1,Lymphocyte Negative Stroma,nc
+AAAGGGATGTAGCAAG-1,Lymphocyte Positive Stroma,nc
+AAATACCTATAAGCAT-1,SCC,transitory
+AAATCGTGTACCACAA-1,SCC,transitory
+AAATGCTCGTTACGTT-1,Lymphocyte Negative Stroma,nc
+AAATGGTCAATGTGCC-1,SCC,edge
+AACAACTGGTAGTTGC-1,Lymphocyte Positive Stroma,nc
+AACAATTACTCTACGC-1,Lymphocyte Negative Stroma,nc
+AACAGGAAATCGAATA-1,Lymphocyte Negative Stroma,nc
+AACAGGATGGGCCGCG-1,Lymphocyte Positive Stroma,nc
+AACATATCAACTGGTG-1,SCC,edge
+AACATTGTGACTCGAG-1,Cautery,nc
+AACCAAGACTTCTCTG-1,Lymphocyte Negative Stroma,nc
+AACCCAGAGACGGAGA-1,Lymphocyte Negative Stroma,nc
+AACCGAGCTTGGTCAT-1,Lymphocyte Positive Stroma,nc
+AACCTTTAAATACGGT-1,SCC,edge
+AACGATAATGCCGTAG-1,SCC,core
+AACGATAGAAGGGCCG-1,Lymphocyte Negative Stroma,nc
+AACGCATGATCTGGGT-1,Lymphocyte Positive Stroma,nc
+AACGCGACCTTGGGCG-1,Cautery,nc
+AACGCGGTCTCCAGCC-1,Lymphocyte Positive Stroma,nc
+AACGTGCGAAAGTCTC-1,SCC,core
+AACTCAAGTTAATTGC-1,SCC,edge
+AACTCTCAGTGTGCTC-1,Lymphocyte Negative Stroma,nc
+AACTGGGTCCCGACGT-1,Lymphocyte Positive Stroma,nc
+AACTGGGTTCGAGCCG-1,Lymphocyte Negative Stroma,nc
+AACTTCTGCGTCTATC-1,Lymphocyte Negative Stroma,nc
+AAGACTGCAAGCTACT-1,Keratin,nc
+AAGAGATGAATCGGTA-1,Lymphocyte Positive Stroma,nc
+AAGCATACTCTCCTGA-1,SCC,edge
+AAGCTAGATCGAGTAA-1,Keratin,nc
+AAGCTCGTGCCAAGTC-1,SCC,core
+AAGGAGCGGTTGGTGC-1,Lymphocyte Positive Stroma,nc
+AAGGCTGTGCTCATCG-1,Lymphocyte Positive Stroma,nc
+AATACAATGTTTCAGG-1,Lymphocyte Negative Stroma,nc
+AATATCGAGGGTTCTC-1,SCC,edge
+AATCGCCTCAGCGCCA-1,SCC,nc
+AATGACGTAGGATGTC-1,SCC,edge
+AATGACTGTCAGCCGG-1,Lymphocyte Negative Stroma,nc
+AATGAGTTCGCATATG-1,Lymphocyte Negative Stroma,nc
+AATGCAACCGGGTACC-1,Lymphocyte Positive Stroma,nc
+AATGCACCAAGCAATG-1,Lymphocyte Positive Stroma,nc
+AATGGTTCTCACAAGC-1,Lymphocyte Positive Stroma,nc
+AATTAAAGGTCGGCGT-1,SCC,transitory
+AATTAGCGCTGCAGCG-1,SCC,transitory
+AATTCCAAGCATGTAC-1,Cautery,nc
+AATTCTAGAGTTAGGC-1,SCC,transitory
+ACAACAGCATGAGCTA-1,Keratin,nc
+ACAAGGAAATCCGCCC-1,SCC,edge
+ACAAGGACAAGAGGTT-1,Lymphocyte Positive Stroma,nc
+ACAAGGGCAGGCTCTG-1,SCC,edge
+ACAATCCATTTAAACC-1,Lymphocyte Negative Stroma,nc
+ACACAAAGACGGGTGG-1,Lymphocyte Positive Stroma,nc
+ACACACTTTCTACACG-1,Lymphocyte Negative Stroma,nc
+ACACCCAGCATGCAGC-1,Lymphocyte Positive Stroma,nc
+ACACCCGAGAAATCCG-1,Lymphocyte Positive Stroma,nc
+ACACCTTAAGTAGGGC-1,Lymphocyte Positive Stroma,nc
+ACACGGGAACTTAGGG-1,SCC,edge
+ACACTCCAATGTCACT-1,Lymphocyte Negative Stroma,nc
+ACATAATAAGGCGGTG-1,Lymphocyte Positive Stroma,nc
+ACATCGATCGTTTACC-1,SCC,transitory
+ACATCGGTCAGCCGCG-1,SCC,edge
+ACATCGTATGCAATGG-1,SCC,edge
+ACATTAGTTTATATCC-1,SCC,core
+ACCACAAGTTTCTATC-1,SCC,edge
+ACCACGTGCAGCTATA-1,SCC,transitory
+ACCATATCCGCAATAA-1,Keratin,nc
+ACCATCGTATATGGTA-1,Lymphocyte Negative Stroma,nc
+ACCCACCTACATGCTC-1,Lymphocyte Positive Stroma,nc
+ACCCATCTTGAGGGTA-1,Lymphocyte Negative Stroma,nc
+ACCCGGTTACACTTCC-1,SCC,transitory
+ACCCTATGCCATATCG-1,Lymphocyte Negative Stroma,nc
+ACCCTTTAGTTCTCCA-1,Lymphocyte Negative Stroma,nc
+ACCGACTGAGTCCCAC-1,SCC,transitory
+ACCTACTATAAATCTA-1,Cautery,nc
+ACGATCATACATAGAG-1,Lymphocyte Positive Stroma,nc
+ACGATGCATATGTTAT-1,SCC,nc
+ACGCATTCGTGAGTAC-1,Keratin,nc
+ACGCCGCTAGACGACC-1,SCC,core
+ACGCGAAGTCAGACGA-1,SCC,core
+ACGCGCTACACAGGGT-1,Lymphocyte Negative Stroma,nc
+ACGCGGGCCAAGGACA-1,Keratin,nc
+ACGGAATTTAGCAAAT-1,Lymphocyte Negative Stroma,nc
+ACGGCGACGATGGGAA-1,SCC,edge
+ACGTAGATTGCTGATG-1,SCC,transitory
+ACGTGGTCGAATGTGC-1,Lymphocyte Negative Stroma,nc
+ACGTTAATGTCGAAGA-1,SCC,core
+ACGTTAGATTTGCCCG-1,Lymphocyte Negative Stroma,nc
+ACGTTCGTTCAGGAAA-1,Lymphocyte Negative Stroma,nc
+ACTACCAGCTCTCTGG-1,Lymphocyte Positive Stroma,nc
+ACTCAATAAAGGCACG-1,SCC,edge
+ACTCCCTAGAATAGTA-1,SCC,edge
+ACTCGTCAGTAATCCC-1,SCC,nc
+ACTCTCTGACTTAGGT-1,SCC,edge
+ACTCTTGTATAGTAAC-1,Keratin,nc
+ACTGATTTAGTGATTC-1,,
+ACTGCCGTCGTAACTC-1,Lymphocyte Negative Stroma,nc
+ACTGTAGCACTTTGGA-1,Lymphocyte Positive Stroma,nc
+ACTGTCCAGGATTATA-1,SCC,core
+ACTGTCTTCTTTAGAA-1,SCC,core
+ACTTAGTACGACAAGA-1,Lymphocyte Negative Stroma,nc
+ACTTATTAGGATCGGT-1,SCC,edge
+ACTTGACTCCCTCTTT-1,SCC,transitory
+ACTTGGGACCCGGTGG-1,Lymphocyte Positive Stroma,nc
+ACTTTCCTATAGCTTC-1,SCC,edge
+AGAAGGTTGCCGAATT-1,SCC,edge
+AGAATTGTTTGACATA-1,Lymphocyte Negative Stroma,nc
+AGACCCACCGCTGATC-1,Keratin,nc
+AGACCCGCCCTCCTCG-1,Lymphocyte Positive Stroma,nc
+AGACTAGCCTTCCAGA-1,Lymphocyte Positive Stroma,nc
+AGATAACTTCAGGGCC-1,SCC,edge
+AGATACCGGTGTTCAC-1,Lymphocyte Negative Stroma,nc
+AGATACGACTTCATAT-1,Lymphocyte Positive Stroma,nc
+AGATCGTGCATAAGAT-1,SCC,transitory
+AGATGACTCGCCCACG-1,Lymphocyte Negative Stroma,nc
+AGATTATAGGACGTTT-1,SCC,transitory
+AGCACCAGTACTCACG-1,SCC,edge
+AGCACTTAAGGACGCC-1,Lymphocyte Positive Stroma,nc
+AGCATCGTCGATAATT-1,Lymphocyte Positive Stroma,nc
+AGCCCGCAACAAGCAG-1,Cautery,nc
+AGCGACCAACGATATT-1,Lymphocyte Positive Stroma,nc
+AGCGGTTGAGATGTAC-1,Lymphocyte Negative Stroma,nc
+AGCGTGGTATTCTACT-1,Keratin,nc
+AGCGTTCCGATTTAAA-1,Lymphocyte Negative Stroma,nc
+AGCTAGAAGCAGAAGT-1,SCC,transitory
+AGCTCTAGACGTTCCA-1,SCC,edge
+AGCTCTTTACTCAGTT-1,SCC,edge
+AGCTTCAATACTTTGA-1,Lymphocyte Negative Stroma,nc
+AGGACATCGCACGTCG-1,Lymphocyte Positive Stroma,nc
+AGGACGACCCATTAGA-1,SCC,edge
+AGGACGCTCGATGTTG-1,Lymphocyte Positive Stroma,nc
+AGGATAAAGTCGGGAT-1,SCC,core
+AGGCCACCCGTTATGA-1,Lymphocyte Positive Stroma,nc
+AGGCTATGGTTAGCTT-1,Lymphocyte Positive Stroma,nc
+AGGCTTCCCGAAGAAG-1,Lymphocyte Negative Stroma,nc
+AGGCTTGCTAGACACC-1,Lymphocyte Negative Stroma,nc
+AGGGCTGCAGTTACAG-1,Keratin,nc
+AGGGTTTAGTTCGGGA-1,SCC,core
+AGGTAGGTACAAAGCT-1,Lymphocyte Negative Stroma,nc
+AGGTCGCGGAGTTACT-1,Lymphocyte Positive Stroma,nc
+AGGTTGAGGCACGCTT-1,Lymphocyte Positive Stroma,nc
+AGGTTTCACACACCTT-1,SCC,core
+AGTATAATACTAGGCA-1,Lymphocyte Positive Stroma,nc
+AGTCAACACCACCATC-1,SCC,edge
+AGTCAGCCACCGCCTG-1,Lymphocyte Negative Stroma,nc
+AGTCGGCCCAAACGAC-1,Lymphocyte Positive Stroma,nc
+AGTCTGGACATCCTTG-1,Lymphocyte Positive Stroma,nc
+AGTCTTCTCCTCAAAT-1,Lymphocyte Positive Stroma,nc
+AGTGACCTACTTTACG-1,SCC,transitory
+AGTGATATGAGTAGTT-1,SCC,transitory
+AGTGTGGTCTATTGTG-1,Lymphocyte Positive Stroma,nc
+AGTTAAACACTTGCGA-1,SCC,edge
+AGTTCCTACAGAATTA-1,Lymphocyte Positive Stroma,nc
+AGTTCCTATTTATGTT-1,SCC,transitory
+ATAAACGGACCCGTAA-1,SCC,core
+ATAAAGGCTCGGTCGT-1,SCC,edge
+ATAAAGGTCAAGTACG-1,Lymphocyte Negative Stroma,nc
+ATAAGGTGGAGAACAT-1,SCC,transitory
+ATAAGTAGGATTCAGA-1,Lymphocyte Positive Stroma,nc
+ATAAGTTACCGCGACG-1,SCC,edge
+ATAATAGCTGTTGAAT-1,SCC,core
+ATAATAGTGTAGGGAC-1,Lymphocyte Positive Stroma,nc
+ATACCACGGGCAACTT-1,Lymphocyte Negative Stroma,nc
+ATACGCCGGCGAAACC-1,SCC,edge
+ATACGTACTTAGCCAC-1,SCC,edge
+ATACTAGCATGACCCT-1,Lymphocyte Positive Stroma,nc
+ATAGACGAAGAGAAAG-1,SCC,transitory
+ATAGAGTACTGGGACA-1,Lymphocyte Positive Stroma,nc
+ATAGGGATATCCTTGA-1,Lymphocyte Positive Stroma,nc
+ATAGGTTGGGCAGATG-1,SCC,edge
+ATAGTGAAGCGTTCTC-1,Keratin,nc
+ATATAAATGTAGCTGC-1,SCC,edge
+ATATCGTGCCAGACCC-1,Lymphocyte Negative Stroma,nc
+ATATCTTAGGGCCTTC-1,Keratin,nc
+ATATTATCCCGTATTT-1,,
+ATATTCCACATAGTGA-1,SCC,edge
+ATATTGCTGTCAAAGT-1,Lymphocyte Positive Stroma,nc
+ATATTTAACCCTCAAG-1,SCC,transitory
+ATCAATCTGGGCTGCA-1,SCC,core
+ATCACTTCATCCTCGC-1,Lymphocyte Positive Stroma,nc
+ATCAGACGGCACGCCG-1,Lymphocyte Negative Stroma,nc
+ATCATCCAATATTTGT-1,Keratin,nc
+ATCCAACGCAGTCATA-1,Lymphocyte Positive Stroma,nc
+ATCCAGGATTCGTGAA-1,SCC,edge
+ATCCTACCTAAGCTCT-1,SCC,transitory
+ATCCTGCGTGGAATGG-1,SCC,edge
+ATCGACCCAATACAGA-1,SCC,edge
+ATCGACTCTTTCCGTT-1,Lymphocyte Positive Stroma,nc
+ATCGCACGCCGGGAGA-1,Lymphocyte Positive Stroma,nc
+ATCGGAGACAGACGGC-1,SCC,edge
+ATCGGCAAGCAGTCCA-1,Lymphocyte Positive Stroma,nc
+ATCTGCTGTTATCGCC-1,Cautery,nc
+ATCTTGACCTGCAACG-1,Lymphocyte Positive Stroma,nc
+ATGAAGCCAAGGAGCC-1,Lymphocyte Negative Stroma,nc
+ATGAGGAGTGTTAATC-1,Lymphocyte Positive Stroma,nc
+ATGATGCAATGGTACA-1,SCC,transitory
+ATGCACTACCGCATTG-1,Lymphocyte Positive Stroma,nc
+ATGCATGATCCAGGAT-1,SCC,edge
+ATGCGACAGTCCCATT-1,Keratin,nc
+ATGGAGCAGGCCGTGA-1,Keratin,nc
+ATGGATTGACCAAACG-1,SCC,transitory
+ATGGGAACGGAAGCGG-1,,
+ATGTGCATCCGACGCA-1,Lymphocyte Positive Stroma,nc
+ATGTGGACATCTTGAT-1,SCC,edge
+ATGTTACGAGCAATAC-1,Lymphocyte Negative Stroma,nc
+ATTAAACATGCGGACC-1,SCC,edge
+ATTAATACTACGCGGG-1,Lymphocyte Positive Stroma,nc
+ATTACGCGCTGGCAGG-1,Lymphocyte Negative Stroma,nc
+ATTACTAGCCTCTTGC-1,Lymphocyte Negative Stroma,nc
+ATTACTTACTGGGCAT-1,SCC,transitory
+ATTAGATTCCTCAGCA-1,Lymphocyte Positive Stroma,nc
+ATTAGGCGATGCTTTC-1,Keratin,nc
+ATTATCGGAATGTACG-1,Cautery,nc
+ATTATGCCATAGGGAG-1,Lymphocyte Negative Stroma,nc
+ATTCAGGATCGCCTCT-1,Lymphocyte Negative Stroma,nc
+ATTCAGTAGCAGGGTC-1,Lymphocyte Negative Stroma,nc
+ATTCATATACTGTCCA-1,SCC,edge
+ATTCCCACATAAACAA-1,Lymphocyte Negative Stroma,nc
+ATTGAAGATCTTAGTG-1,Lymphocyte Positive Stroma,nc
+ATTGAATTCCCTGTAG-1,,
+ATTGCTGCTCCTCCAT-1,SCC,edge
+ATTTAACTCGTATTAC-1,Lymphocyte Negative Stroma,nc
+ATTTACAGTTTACTGG-1,Lymphocyte Positive Stroma,nc
+CAAACGAGTATCGCAG-1,SCC,edge
+CAAACGGTCGCACTTT-1,Lymphocyte Positive Stroma,nc
+CAAATGTCCTTCCGTG-1,SCC,transitory
+CAACGGTTCTTGATAC-1,Lymphocyte Positive Stroma,nc
+CAACTCCAACGTTTAG-1,,
+CAAGAGGGCGGAGTAC-1,SCC,transitory
+CAAGCAACGTCGGAGT-1,Lymphocyte Positive Stroma,nc
+CAAGCACCAAATGCCT-1,Lymphocyte Negative Stroma,nc
+CAAGCGGCACATAATT-1,SCC,edge
+CAAGGATCGCATGTTC-1,SCC,core
+CAATTAAGGGTGATGA-1,SCC,core
+CAATTTCGTATAAGGG-1,Keratin,nc
+CACAATGAGCTGCTAT-1,SCC,core
+CACACAGGGATAGATT-1,Lymphocyte Positive Stroma,nc
+CACAGCACCCACGGCA-1,SCC,core
+CACAGCTAGGGAGTGA-1,Lymphocyte Positive Stroma,nc
+CACATATTAGCAGGAT-1,SCC,transitory
+CACATGATTCAGCAAC-1,Keratin,nc
+CACCCACACGTCACCC-1,Lymphocyte Negative Stroma,nc
+CACCGCCAGAAGGTTT-1,SCC,nc
+CACCTAATAGAGTCGT-1,Lymphocyte Negative Stroma,nc
+CACCTAATCAGTTTAC-1,Lymphocyte Negative Stroma,nc
+CACGAAAGTTAGTCCC-1,Lymphocyte Negative Stroma,nc
+CACGCACAGCGCAGCT-1,Lymphocyte Positive Stroma,nc
+CACGCAGCGAGGCTTT-1,Lymphocyte Positive Stroma,nc
+CACTAAAGTTGCCTAT-1,SCC,edge
+CACTCAAGAGCTATGG-1,Keratin,nc
+CACTCGAGCTGAACAA-1,SCC,transitory
+CACTGACGATTGTGGA-1,Cautery,nc
+CACTTAATCAGACGGA-1,SCC,transitory
+CAGAGCATGAGCTTGC-1,SCC,edge
+CAGATACTAACATAGT-1,Lymphocyte Positive Stroma,nc
+CAGCCCTCACAGGCAG-1,Lymphocyte Negative Stroma,nc
+CAGCTCACTGAGACAT-1,Keratin,nc
+CAGCTCGTGCTTGTGT-1,Lymphocyte Negative Stroma,nc
+CAGCTTAGTAGGTAGC-1,Lymphocyte Negative Stroma,nc
+CAGGATATATCGTTGT-1,SCC,edge
+CAGGCGCCATGCTAGG-1,SCC,transitory
+CAGTAACTATTTATTG-1,Lymphocyte Positive Stroma,nc
+CAGTAATCCCTCCCAG-1,Lymphocyte Positive Stroma,nc
+CAGTACATTCTCTAAA-1,SCC,edge
+CAGTCTGTATACTGGG-1,SCC,transitory
+CAGTGGTTGCACATGA-1,Lymphocyte Negative Stroma,nc
+CAGTGTCCGCAGAATG-1,Lymphocyte Positive Stroma,nc
+CAGTTCAAATTGACAC-1,Lymphocyte Positive Stroma,nc
+CAGTTCCGCGGGTCGA-1,Lymphocyte Positive Stroma,nc
+CAGTTCGAGGACCCGA-1,Cautery,nc
+CATACCCGTACCCAGT-1,Lymphocyte Negative Stroma,nc
+CATACGGCGTCTGGGC-1,Keratin,nc
+CATACTATGTAATTGT-1,SCC,transitory
+CATACTTCTTTCTCCG-1,Cautery,nc
+CATAGCCGCCCGGGAT-1,Lymphocyte Negative Stroma,nc
+CATATACTACTGATAA-1,Lymphocyte Positive Stroma,nc
+CATATAGGTACAGTCA-1,SCC,transitory
+CATCGGACGGGTTAAT-1,SCC,edge
+CATCTATCCCGTGTCT-1,Lymphocyte Positive Stroma,nc
+CATGATGCACAATTCT-1,Lymphocyte Positive Stroma,nc
+CATGGCTCCCTATGTC-1,Lymphocyte Negative Stroma,nc
+CATGGTAAGTAGCGTT-1,SCC,transitory
+CATGGTCTAGATACCG-1,SCC,edge
+CATTACGTCGGCCCGT-1,Lymphocyte Negative Stroma,nc
+CATTATGCTTGTTGTG-1,Lymphocyte Positive Stroma,nc
+CATTTATCGTTCAAGA-1,Lymphocyte Negative Stroma,nc
+CATTTCTAGCAGACTA-1,Lymphocyte Negative Stroma,nc
+CCAAACAGAACCCTCG-1,Lymphocyte Negative Stroma,nc
+CCAACGATGCACTGAT-1,Lymphocyte Positive Stroma,nc
+CCAAGACTTCTGCGAA-1,Lymphocyte Positive Stroma,nc
+CCAATAGTGCCGTCGA-1,SCC,edge
+CCAATGTCACAGCAAG-1,SCC,transitory
+CCACACTGAGATATTA-1,SCC,transitory
+CCACCCAAGGAAAGTG-1,SCC,edge
+CCAGAGACAAAGCCGG-1,Lymphocyte Negative Stroma,nc
+CCAGCCTGGACCAATA-1,Keratin,nc
+CCAGGGACGTGGCCTC-1,Lymphocyte Positive Stroma,nc
+CCATAGGTTGGCGTGG-1,Lymphocyte Negative Stroma,nc
+CCATCCATACCAAGTC-1,Lymphocyte Negative Stroma,nc
+CCATCGCAGTTAAACT-1,SCC,core
+CCATGCCTGTTTAGTA-1,SCC,edge
+CCATTAGCGATAATCC-1,SCC,edge
+CCATTCCCTGCCCACA-1,Lymphocyte Positive Stroma,nc
+CCCAACATACGTCGCG-1,Lymphocyte Negative Stroma,nc
+CCCAATTTCACAACTT-1,SCC,transitory
+CCCGCAGCGCGAACTA-1,Keratin,nc
+CCCGCCATGCTCCCGT-1,Lymphocyte Positive Stroma,nc
+CCCGCGCAATGCACCC-1,Lymphocyte Positive Stroma,nc
+CCCGGGTCGTTCAGGG-1,Cautery,nc
+CCCGTCAGCGTCTGAC-1,Lymphocyte Positive Stroma,nc
+CCCTGAAATGAGTTGA-1,Lymphocyte Positive Stroma,nc
+CCCTTTGACAGGTCTT-1,SCC,transitory
+CCGAAAGTGGTGAGCA-1,Lymphocyte Negative Stroma,nc
+CCGAACCTTCCCGGCC-1,SCC,transitory
+CCGAAGTATATTGTTC-1,Lymphocyte Positive Stroma,nc
+CCGCACAAAGACCAAC-1,SCC,edge
+CCGCGGAATGCGTCAC-1,Lymphocyte Negative Stroma,nc
+CCGCTATCAGCACCAG-1,SCC,core
+CCGGAATGGTTTCAGT-1,Lymphocyte Positive Stroma,nc
+CCGGGACCCGCAGAGA-1,Lymphocyte Negative Stroma,nc
+CCGGGCGGTCTCGTCA-1,SCC,core
+CCGGGTTCGAGGTTAC-1,SCC,nc
+CCGGTTTGTAATTGTG-1,Lymphocyte Negative Stroma,nc
+CCGTAAGTTGGTCCCA-1,SCC,transitory
+CCTAAATTAACGGTTC-1,SCC,transitory
+CCTACGGCTCAGTCGA-1,Lymphocyte Negative Stroma,nc
+CCTACTGCTTACACTT-1,Lymphocyte Positive Stroma,nc
+CCTATCTATATCGGAA-1,Lymphocyte Positive Stroma,nc
+CCTATGGGTTACCGTC-1,SCC,edge
+CCTCACCAATCTTGAC-1,Lymphocyte Positive Stroma,nc
+CCTCCGACAATTCAAG-1,Lymphocyte Negative Stroma,nc
+CCTCGCGCGATATAGG-1,SCC,edge
+CCTCTAATCTGCCAAG-1,Lymphocyte Positive Stroma,nc
+CCTCTGTACTATTCTA-1,SCC,core
+CCTGAATATTTACATA-1,Lymphocyte Positive Stroma,nc
+CCTGACCACCGATGGT-1,SCC,transitory
+CCTGACGCAACCTTTA-1,Lymphocyte Negative Stroma,nc
+CCTGCTATTTGAGAAG-1,Lymphocyte Positive Stroma,nc
+CCTGGCTAGACCCGCC-1,Lymphocyte Positive Stroma,nc
+CCTGTAAGACATGATA-1,Lymphocyte Negative Stroma,nc
+CCTGTCACCCGGGCTC-1,SCC,edge
+CCTGTCGCCCGTAAAT-1,Keratin,nc
+CCTTCAGTTAAAGTGA-1,Lymphocyte Negative Stroma,nc
+CGAAACGCAATTCATG-1,SCC,transitory
+CGAAGTTGCTCTGTGT-1,Lymphocyte Positive Stroma,nc
+CGACAGTTCGCGTTAT-1,SCC,edge
+CGAGACCCTAGAGTGT-1,SCC,edge
+CGAGGGACTGCGGTCG-1,SCC,nc
+CGAGGGTATCCAGGTG-1,Cautery,nc
+CGATACCTCGCGGACA-1,SCC,edge
+CGATCCGACCCAGTGC-1,SCC,edge
+CGATGGACCCTACGCC-1,SCC,core
+CGCAAACACGAGTTAC-1,Lymphocyte Positive Stroma,nc
+CGCAATCGATCATTAG-1,,
+CGCAATTAGGGTAATA-1,Lymphocyte Positive Stroma,nc
+CGCAATTCTACAATAA-1,Lymphocyte Positive Stroma,nc
+CGCATGGTGCGATGCT-1,Keratin,nc
+CGCATTAGCTAATAGG-1,Lymphocyte Positive Stroma,nc
+CGCCCAGCACGCCTAG-1,Lymphocyte Negative Stroma,nc
+CGCCCGCTTCCGTACA-1,Lymphocyte Positive Stroma,nc
+CGCCCTTGAAGGCTGA-1,Lymphocyte Negative Stroma,nc
+CGCCTCCCTCCTCTAT-1,SCC,transitory
+CGCGTTCATGAAATAC-1,Lymphocyte Positive Stroma,nc
+CGCTACCGCCCTATGA-1,Lymphocyte Negative Stroma,nc
+CGCTACGGGACATTTA-1,SCC,edge
+CGCTATACCGCCCACT-1,Lymphocyte Negative Stroma,nc
+CGCTATTCAATGTATG-1,Lymphocyte Positive Stroma,nc
+CGCTATTCTTAGGCTC-1,Keratin,nc
+CGCTCTCCGTAGATTA-1,Lymphocyte Positive Stroma,nc
+CGCTGTGACGCCGCAC-1,Lymphocyte Positive Stroma,nc
+CGCTGTGTGGATGTTG-1,Lymphocyte Negative Stroma,nc
+CGCTTAGTATTGATAC-1,Cautery,nc
+CGCTTTCATACCGGTG-1,Lymphocyte Negative Stroma,nc
+CGGAACGTAAACATAG-1,SCC,edge
+CGGAGCAATTTAATCG-1,SCC,core
+CGGAGCATGGCGATCC-1,Keratin,nc
+CGGAGTTTGAGAGACA-1,Lymphocyte Positive Stroma,nc
+CGGCAAACATCGTGCG-1,Keratin,nc
+CGGCCACGCACAAAGT-1,Keratin,nc
+CGGGAATTTATGTAAA-1,SCC,transitory
+CGGGAGTATACCGCCG-1,Lymphocyte Negative Stroma,nc
+CGGGATCAATGTAAGA-1,Lymphocyte Positive Stroma,nc
+CGGGCAGCTAAACCGC-1,SCC,core
+CGGGCCTTCTTTGTAA-1,SCC,core
+CGGTAGAGGTGCAGGT-1,Lymphocyte Positive Stroma,nc
+CGGTGCAGATAGAACG-1,Lymphocyte Negative Stroma,nc
+CGGTGTACTTGATCCC-1,,
+CGGTTCAAGTAGGTGT-1,SCC,core
+CGTAACTTCGACACTT-1,Cautery,nc
+CGTACCTGATAGGCCT-1,Lymphocyte Positive Stroma,nc
+CGTATTAAGAGATCTA-1,SCC,transitory
+CGTCACGTCCATTGGT-1,SCC,edge
+CGTCATACCATATCCA-1,Lymphocyte Positive Stroma,nc
+CGTCGCATGTGAGCCA-1,,nc
+CGTGAAGTTAATTCAC-1,Keratin,nc
+CGTGCAGACTGGGACA-1,SCC,edge
+CGTGCATTGTCGACGC-1,Lymphocyte Negative Stroma,nc
+CGTGCCCTCCCGAAGA-1,SCC,edge
+CGTGTCCCATTCGCGA-1,Lymphocyte Positive Stroma,nc
+CGTTCAGACCCGCGAA-1,Cautery,nc
+CGTTGAGCGACCGTCG-1,SCC,transitory
+CGTTGTTTCAATTCCC-1,Lymphocyte Positive Stroma,nc
+CGTTTAAGCGGAGCAC-1,Lymphocyte Negative Stroma,nc
+CGTTTCACTTCGGGCG-1,Lymphocyte Positive Stroma,nc
+CGTTTCGCTCATTACA-1,SCC,transitory
+CGTTTGTGTAGAGGGT-1,Lymphocyte Negative Stroma,nc
+CTAAAGAATGCCTACT-1,Lymphocyte Negative Stroma,nc
+CTAAAGGGAAATAGGA-1,SCC,transitory
+CTAACCGCGCGCCCGT-1,Lymphocyte Negative Stroma,nc
+CTAAGGGAATGATTGG-1,SCC,core
+CTAATTCGCACGCGCT-1,Lymphocyte Positive Stroma,nc
+CTACGCACGGAGTACC-1,Keratin,nc
+CTACTGCCACCTGACC-1,SCC,core
+CTAGATTTACGACGGC-1,SCC,edge
+CTAGCATAGTATAATG-1,SCC,core
+CTAGCCGATGTTATGA-1,SCC,transitory
+CTAGTCACGTCTTAAG-1,Keratin,nc
+CTAGTGAAGGACAGGA-1,Lymphocyte Positive Stroma,nc
+CTAGTTACAACCCGGT-1,SCC,edge
+CTAGTTGGGCCCGGTA-1,SCC,edge
+CTATAAGAGCCAATCG-1,SCC,edge
+CTATCGGGTCTCAACA-1,Keratin,nc
+CTATGTCACTAGCCCA-1,SCC,transitory
+CTATTCATGTGTCCCA-1,SCC,transitory
+CTCAGGACTCACCTGT-1,,
+CTCAGTCACGACAAAT-1,SCC,core
+CTCATTTGATGGGCGG-1,Lymphocyte Positive Stroma,nc
+CTCCGGCCTAATATGC-1,Lymphocyte Negative Stroma,nc
+CTCGAGGTCGAACAGT-1,Lymphocyte Positive Stroma,nc
+CTCGATATTTGCGAGC-1,SCC,core
+CTCGCACCTATATAGT-1,Lymphocyte Positive Stroma,nc
+CTCGGTACCACTGCTC-1,SCC,nc
+CTCGTTTCTAATGTTT-1,Lymphocyte Positive Stroma,nc
+CTCTATTTGGCTGCAG-1,Keratin,nc
+CTCTCACAATCGATGA-1,SCC,core
+CTCTGGACGCCTGGTG-1,SCC,core
+CTCTTGTCCCGCTTGG-1,SCC,transitory
+CTGAATCCGAGACCTC-1,SCC,transitory
+CTGAGCAAGTAACAAG-1,Lymphocyte Negative Stroma,nc
+CTGCACAACTACATAT-1,SCC,edge
+CTGCACTCCAGTACAG-1,SCC,transitory
+CTGCCATGCATCACAT-1,Keratin,nc
+CTGCTTGGCGATAGCT-1,SCC,nc
+CTGGAAATGGATGCTT-1,Lymphocyte Positive Stroma,nc
+CTGGATTTACACTTGA-1,SCC,core
+CTGGCGGGAATAAGTA-1,Lymphocyte Positive Stroma,nc
+CTGGGTAGGCAGTTAA-1,SCC,edge
+CTGTATGGTGTAGAAA-1,Lymphocyte Positive Stroma,nc
+CTGTGCAGGGTAGGTC-1,SCC,transitory
+CTGTTACCCAATCTAG-1,SCC,transitory
+CTGTTCACTGCCTGTG-1,Lymphocyte Positive Stroma,nc
+CTTACACGGTATTCCA-1,Lymphocyte Positive Stroma,nc
+CTTCATAGCTCAAGAA-1,Lymphocyte Positive Stroma,nc
+CTTCATTGTCAGTGGA-1,Keratin,nc
+CTTCGTAGATAGGTGA-1,SCC,edge
+CTTGCCCAGGCTCTAC-1,SCC,transitory
+CTTGTACTTGTTGACT-1,Lymphocyte Negative Stroma,nc
+CTTGTCAACATTCGAG-1,Keratin,nc
+CTTGTGCTCACCGATT-1,SCC,core
+CTTGTTGCTGAGTCAA-1,SCC,nc
+CTTGTTTATGTAGCCA-1,Lymphocyte Positive Stroma,nc
+CTTTAACTTTCAAAGG-1,Lymphocyte Positive Stroma,nc
+CTTTAATATTGGTCGA-1,SCC,edge
+CTTTAGTGCTATTATT-1,SCC,edge
+CTTTGGCTTTAGTAAA-1,Lymphocyte Positive Stroma,nc
+GAAACCGAATTACCTT-1,SCC,edge
+GAAAGTGACTAACTGC-1,Lymphocyte Positive Stroma,nc
+GAAATACTAAACGTTT-1,Lymphocyte Positive Stroma,nc
+GAAATGGCGGTGTTAG-1,SCC,nc
+GAAATTGTCTCTATAA-1,SCC,transitory
+GAACACACATCAACCA-1,Lymphocyte Negative Stroma,nc
+GAACGACCGAATGATA-1,Lymphocyte Negative Stroma,nc
+GAAGAACGGTGCAGGT-1,Lymphocyte Negative Stroma,nc
+GAAGCAAGGCAATGTT-1,Lymphocyte Negative Stroma,nc
+GAAGCCGGGTAAGCTC-1,Lymphocyte Negative Stroma,nc
+GAAGCGTGAGGAATTT-1,Keratin,nc
+GAAGCTTGCTGACCGC-1,Lymphocyte Positive Stroma,nc
+GAAGGAGTCGAGTGCG-1,Cautery,nc
+GAAGTCAGTTGCACTA-1,SCC,core
+GAAGTGATTTATCGTG-1,SCC,edge
+GAAGTTTCCACTCAAT-1,SCC,edge
+GAATCGACATGGTCAC-1,Lymphocyte Positive Stroma,nc
+GAATCTGAACATTCTC-1,SCC,edge
+GAATGTGGTCCGGATT-1,SCC,nc
+GAATGTTGGGTAATCT-1,Lymphocyte Positive Stroma,nc
+GAATTCACCCGGGTGT-1,SCC,transitory
+GAATTTCTCGCTGCAG-1,Lymphocyte Positive Stroma,nc
+GACAACGCAGCTTACG-1,Lymphocyte Negative Stroma,nc
+GACACGAGTTAGAGGA-1,Lymphocyte Positive Stroma,nc
+GACACTGAGTTCAGTG-1,SCC,transitory
+GACATCCGTCGAACTG-1,,nc
+GACCAGAGCCCTGTAG-1,Lymphocyte Positive Stroma,nc
+GACGACGATCCGCGTT-1,Keratin,nc
+GACGCTTGCTTCTAAA-1,Lymphocyte Negative Stroma,nc
+GACGTGTAGGGATTAT-1,,
+GACTAAGATCATGCAC-1,Lymphocyte Positive Stroma,nc
+GACTAAGTAGGCTCAC-1,Lymphocyte Positive Stroma,nc
+GACTGCACCAGCCCAG-1,SCC,edge
+GAGACTGATGGGTAGA-1,Lymphocyte Positive Stroma,nc
+GAGAGGGCGCGAGGTT-1,Lymphocyte Negative Stroma,nc
+GAGATCTGCTTGGCAT-1,SCC,edge
+GAGATCTTCCATGACA-1,SCC,edge
+GAGATGGGAGTCGACA-1,SCC,edge
+GAGCTCTCGGACCTAA-1,Lymphocyte Positive Stroma,nc
+GAGGAATGGAGAGGTT-1,Lymphocyte Positive Stroma,nc
+GAGGCTATCAAAGTCG-1,Lymphocyte Negative Stroma,nc
+GAGGTCCCAAAGATCT-1,Lymphocyte Positive Stroma,nc
+GAGTACGGGTATACAA-1,Lymphocyte Negative Stroma,nc
+GAGTCCGCTTACCGGA-1,SCC,edge
+GATAAATCGGTGGATG-1,Lymphocyte Negative Stroma,nc
+GATACGATGGGAGTCA-1,SCC,edge
+GATAGGTAACGTTGAC-1,SCC,transitory
+GATATTTCCTACATGG-1,Lymphocyte Positive Stroma,nc
+GATCATTCCAAACATT-1,SCC,edge
+GATCCCTTTATACTGC-1,Lymphocyte Positive Stroma,nc
+GATCCGGGAATTAACA-1,SCC,edge
+GATCGACACTATCTGA-1,Lymphocyte Positive Stroma,nc
+GATCGCGGGCTCTCCA-1,SCC,edge
+GATCGGTGGCCATAAC-1,SCC,edge
+GATCGTGACTGATATC-1,SCC,core
+GATCTTGGAGGGCATA-1,Keratin,nc
+GATCTTTGCAGGGTAT-1,Lymphocyte Negative Stroma,nc
+GATGCGAATGGTATTA-1,Lymphocyte Negative Stroma,nc
+GATGCGTCCTGCATTC-1,Keratin,nc
+GATGCTGTATTTCATC-1,SCC,edge
+GATGGCGCACACATTA-1,Lymphocyte Positive Stroma,nc
+GATGTGTTGTCACAAG-1,Lymphocyte Negative Stroma,nc
+GATGTTCAATCCACGA-1,Lymphocyte Negative Stroma,nc
+GATGTTTGTGCGAGAT-1,Lymphocyte Positive Stroma,nc
+GATTACTGAATTTGGG-1,Lymphocyte Negative Stroma,nc
+GATTCCCTTGTCGCAG-1,SCC,edge
+GATTCCTATACGGCGC-1,Lymphocyte Negative Stroma,nc
+GATTCGACGGTTCACG-1,SCC,transitory
+GCAAATATTACGCTTT-1,Lymphocyte Positive Stroma,nc
+GCAAGTGCACAGAGAA-1,Lymphocyte Positive Stroma,nc
+GCACGCCTACTTAGAT-1,Lymphocyte Negative Stroma,nc
+GCAGATTAGGGATATC-1,Keratin,nc
+GCATAGAGCACTCAGG-1,Keratin,nc
+GCATCCCTAACTTTGA-1,Lymphocyte Negative Stroma,nc
+GCCAATAGGGCATCTC-1,SCC,nc
+GCCCATGGGTGCAATG-1,Lymphocyte Negative Stroma,nc
+GCCCGATCTGTGGTCG-1,SCC,core
+GCCCGCGCGTAAACGG-1,Lymphocyte Negative Stroma,nc
+GCCCGCGCGTTTGACA-1,Lymphocyte Positive Stroma,nc
+GCCGAAATTCCTACGT-1,SCC,edge
+GCCGATTGGCCAAGCT-1,Keratin,nc
+GCCGCTTGTGAGAAAC-1,Lymphocyte Positive Stroma,nc
+GCCGGGTTAGGGTCGC-1,Keratin,nc
+GCCTCTATACATAGCA-1,SCC,edge
+GCCTTCAGCCCTACCG-1,Lymphocyte Negative Stroma,nc
+GCGAAGCCATACCCGT-1,SCC,core
+GCGAGGCCCGAGCAGA-1,SCC,edge
+GCGAGTTCTGCAAAGA-1,Keratin,nc
+GCGATTGTTAACGTTA-1,SCC,edge
+GCGCCGTTCCACGATA-1,SCC,core
+GCGCGGTCTAGTAACT-1,Cautery,nc
+GCGCTAAGTATGCATG-1,,
+GCGCTATGCCGAGGCA-1,SCC,transitory
+GCGCTGATCCAGACTC-1,Lymphocyte Positive Stroma,nc
+GCGGACCGCGTTGTGG-1,Lymphocyte Negative Stroma,nc
+GCGGAGAGGGAGAACG-1,SCC,edge
+GCGGCTCTGACGTACC-1,Lymphocyte Negative Stroma,nc
+GCGGTTCCCTATCATG-1,SCC,edge
+GCGTCTCTGCATTGGG-1,Lymphocyte Negative Stroma,nc
+GCGTTCGGAGACCGGG-1,Lymphocyte Positive Stroma,nc
+GCTAAACCTGAGGTGA-1,Lymphocyte Positive Stroma,nc
+GCTAATACCGAATGCC-1,Lymphocyte Negative Stroma,nc
+GCTACGACTTATTGGG-1,SCC,transitory
+GCTAGTAGAGCTTGTA-1,Keratin,nc
+GCTAGTTTCATTGAGG-1,Lymphocyte Positive Stroma,nc
+GCTATCGCGGCGCAAC-1,Lymphocyte Positive Stroma,nc
+GCTCCATGCAAAGCAA-1,Cautery,nc
+GCTCTAAACCCTGACG-1,Lymphocyte Positive Stroma,nc
+GCTCTATGTTACGTGC-1,Lymphocyte Positive Stroma,nc
+GCTCTCGGGTACCGAA-1,Lymphocyte Positive Stroma,nc
+GCTCTTTCCGCTAGTG-1,Cautery,nc
+GCTGAGGCGTGAGTAT-1,Keratin,nc
+GCTGCACGGTTTCTTA-1,SCC,edge
+GCTGCTACTGCGTAGC-1,SCC,transitory
+GCTGCTCTCCGGACAC-1,SCC,core
+GCTGGCATATTCACCT-1,Lymphocyte Positive Stroma,nc
+GGAAAGTGCCCATGCC-1,Lymphocyte Positive Stroma,nc
+GGACCAACAGGATAAC-1,Keratin,nc
+GGAGACGACACCTTTG-1,SCC,transitory
+GGAGGGCTTGGTTGGC-1,SCC,transitory
+GGAGTGCCGCCCTGGA-1,Lymphocyte Negative Stroma,nc
+GGATCATCCCGTACGC-1,Lymphocyte Positive Stroma,nc
+GGATGACGCGAGTTTA-1,SCC,edge
+GGATTCAGTACGGTGG-1,Lymphocyte Positive Stroma,nc
+GGCAAATTACTTTACT-1,SCC,transitory
+GGCAAGCCCATAGTGG-1,Cautery,nc
+GGCAAGGCGAAATAGC-1,Keratin,nc
+GGCAATAGTCAATGAG-1,SCC,transitory
+GGCACTCCACTGGGCA-1,SCC,edge
+GGCATACAGGTAGCGG-1,Lymphocyte Negative Stroma,nc
+GGCATATCGGTTCTGC-1,Lymphocyte Positive Stroma,nc
+GGCCACACGAAAGCCT-1,Lymphocyte Negative Stroma,nc
+GGCCGGCGTCTGCTAT-1,,nc
+GGCGCATGAATTGATG-1,SCC,transitory
+GGCGCTCCTCATCAAT-1,,
+GGCGGAGTAATATTAG-1,SCC,edge
+GGCGGTAGGATCATTG-1,SCC,edge
+GGCGTCCTATCCGCTG-1,Lymphocyte Positive Stroma,nc
+GGCTAAAGGGCGGGTC-1,Lymphocyte Positive Stroma,nc
+GGCTATTAAGTTGTAT-1,SCC,nc
+GGCTCGTGCCACCAGC-1,Lymphocyte Positive Stroma,nc
+GGCTCTGCTCCAACGC-1,SCC,transitory
+GGCTGAAATAGCAAAG-1,SCC,edge
+GGCTTGGCTCTCACCT-1,,
+GGGAACGGGAGGTTAG-1,SCC,transitory
+GGGACTGCATAGATAG-1,Keratin,nc
+GGGAGAACTCACAGTA-1,SCC,core
+GGGAGGATGCCCGAAA-1,SCC,edge
+GGGAGTTAATGAGGCG-1,SCC,core
+GGGATACGGTAATAAT-1,Lymphocyte Negative Stroma,nc
+GGGCCCGTCTTAAACA-1,SCC,edge
+GGGCGATATGTGTGAA-1,Lymphocyte Positive Stroma,nc
+GGGCGTACATTTATAT-1,Lymphocyte Positive Stroma,nc
+GGGCGTCACCACGTAA-1,SCC,edge
+GGGCTGCCTAGGGCGA-1,SCC,core
+GGGCTGGTTAGTCGCG-1,SCC,edge
+GGGTACCCACGGTCCT-1,Lymphocyte Negative Stroma,nc
+GGGTACTTCATGAACT-1,Lymphocyte Negative Stroma,nc
+GGGTATGTATGCACTT-1,Lymphocyte Positive Stroma,nc
+GGGTCACCGTGACGGT-1,SCC,transitory
+GGGTGACACCTTAACT-1,SCC,transitory
+GGGTTCAGACGAACAA-1,Lymphocyte Positive Stroma,nc
+GGTACAAACATGCTAT-1,SCC,core
+GGTAGAAGACCGCCTG-1,SCC,edge
+GGTAGTGCTCGCACCA-1,Keratin,nc
+GGTATGAAAGAACTGA-1,,
+GGTATTGCCGAGTTTA-1,SCC,edge
+GGTCAGTGGGTCCCAC-1,SCC,transitory
+GGTGAGATGCAGATAA-1,Lymphocyte Positive Stroma,nc
+GGTGATAAGGAGCAGT-1,SCC,nc
+GGTGCGGATAAGTGGC-1,Lymphocyte Negative Stroma,nc
+GGTGCTGGTACACATT-1,SCC,edge
+GGTGTTCTGTTTCTAC-1,Lymphocyte Negative Stroma,nc
+GGTTAGGCTTGGAGAA-1,Lymphocyte Positive Stroma,nc
+GTAAGCGGGCAGTCAG-1,Lymphocyte Positive Stroma,nc
+GTAAGTAGGGTATACC-1,Lymphocyte Positive Stroma,nc
+GTAATCTGATTCTTCG-1,Lymphocyte Negative Stroma,nc
+GTACACTTACCTGAAG-1,Keratin,nc
+GTACGACGGCGCTGCG-1,,
+GTACGAGATTGCGACA-1,Lymphocyte Positive Stroma,nc
+GTACGCTTCATTGCAC-1,Keratin,nc
+GTACGTTTGCCCGTCA-1,Keratin,nc
+GTACTAAGATTTGGAG-1,Lymphocyte Positive Stroma,nc
+GTACTCCCTTATCGCT-1,Lymphocyte Negative Stroma,nc
+GTACTCCTGGGTATGC-1,SCC,edge
+GTACTTGGGCACTTCT-1,,
+GTAGCCAAACATGGGA-1,Keratin,nc
+GTAGCGGCTATACACT-1,Keratin,nc
+GTAGCTAGTAAGCGCG-1,Lymphocyte Negative Stroma,nc
+GTATAGGACTCAGTAG-1,Lymphocyte Positive Stroma,nc
+GTATCAGCTTGGGTTC-1,Lymphocyte Positive Stroma,nc
+GTATCTTTCATAACCA-1,SCC,transitory
+GTATTAAGGCGTCTAA-1,Lymphocyte Positive Stroma,nc
+GTCAAAGTTTACATAG-1,Lymphocyte Negative Stroma,nc
+GTCAAGCGGACTCGGG-1,SCC,edge
+GTCAGAATAGTCTATG-1,Lymphocyte Positive Stroma,nc
+GTCATGCACCTCCGTT-1,Lymphocyte Positive Stroma,nc
+GTCATGGACATGACTA-1,SCC,transitory
+GTCATTAGAGCGAACG-1,Keratin,nc
+GTCCAATATTTAGCCT-1,Cautery,nc
+GTCCCAACGTAAAGTA-1,Keratin,nc
+GTCCGGCTGAATTGCG-1,Lymphocyte Positive Stroma,nc
+GTCCTACAGGCGGCTC-1,Lymphocyte Negative Stroma,nc
+GTCCTTCTACAACCCA-1,Lymphocyte Negative Stroma,nc
+GTCGCGTAACCCGTTG-1,SCC,edge
+GTCGGATATCTCAGAC-1,Lymphocyte Positive Stroma,nc
+GTCGTACCATCTCGGG-1,SCC,transitory
+GTCGTTATTCGCTTAT-1,SCC,core
+GTCTATCTGAGTTTCT-1,Lymphocyte Negative Stroma,nc
+GTGAAGATTTCAAGTG-1,SCC,edge
+GTGACTTCAGTAGTGC-1,SCC,edge
+GTGAGGACACTTAAGG-1,Keratin,nc
+GTGATCATAGATCTGC-1,SCC,edge
+GTGCACCAGCTTCAAC-1,Cautery,nc
+GTGCCATCACACGGTG-1,SCC,nc
+GTGCCGCTTCAAAGGT-1,SCC,edge
+GTGCGGGTCTCCAAAT-1,Lymphocyte Negative Stroma,nc
+GTGCTCAAGTACTGTC-1,SCC,edge
+GTGGACGTGCTGAGAC-1,Lymphocyte Positive Stroma,nc
+GTGGGCTTAGACACAC-1,Lymphocyte Positive Stroma,nc
+GTGGTATAGTCTGCCG-1,Lymphocyte Negative Stroma,nc
+GTGGTGGCCAAGTGAA-1,SCC,edge
+GTGGTTTCCGCCTTTC-1,Lymphocyte Negative Stroma,nc
+GTGTCGTATAGCGTTC-1,SCC,nc
+GTGTTACTATGCGTCC-1,SCC,nc
+GTTACAATTGGTGACG-1,Lymphocyte Negative Stroma,nc
+GTTACCTACAACTTGC-1,Keratin,nc
+GTTACTTTGGGCCTAG-1,SCC,transitory
+GTTATATTATCTCCCT-1,SCC,transitory
+GTTATTAAATACGACC-1,Lymphocyte Negative Stroma,nc
+GTTATTAACGTGGGAG-1,Lymphocyte Negative Stroma,nc
+GTTCAAATCAGATGTC-1,Lymphocyte Negative Stroma,nc
+GTTCAATCTATGTCAA-1,Lymphocyte Negative Stroma,nc
+GTTCACAGGAGTCTAG-1,Lymphocyte Positive Stroma,nc
+GTTCGCCATAAGTGCC-1,SCC,edge
+GTTCTTCCCTCGATGT-1,Lymphocyte Negative Stroma,nc
+GTTGCACGGAGTTTCG-1,Lymphocyte Positive Stroma,nc
+GTTGGATTTGCGTTGG-1,SCC,transitory
+GTTGTCGTGTTAGTTG-1,Lymphocyte Negative Stroma,nc
+GTTTACGTTCCATCTG-1,Keratin,nc
+GTTTCCTGGAGGGTGA-1,Lymphocyte Positive Stroma,nc
+GTTTCTGCAGTCTCCC-1,SCC,edge
+GTTTGACCAAATCCTA-1,SCC,transitory
+GTTTGGCCCAAGTTAT-1,SCC,edge
+GTTTGGGCTTGTGAGC-1,Keratin,nc
+GTTTGGTAGGGTCAAC-1,SCC,core
+TAAAGGAGAAACTAGT-1,Lymphocyte Negative Stroma,nc
+TAAATGAATCCGTTTC-1,Lymphocyte Positive Stroma,nc
+TAACAAAGGGAGAAGC-1,Lymphocyte Positive Stroma,nc
+TAACATACAATGTGGG-1,Keratin,nc
+TAACGCTTTGAGAGCG-1,Lymphocyte Positive Stroma,nc
+TAACTATCGAAGGTCC-1,Lymphocyte Positive Stroma,nc
+TAACTCATCCGCGCGG-1,SCC,edge
+TAACTCCATGGAGGCT-1,Lymphocyte Positive Stroma,nc
+TAAGGAACTTGTGGGA-1,Lymphocyte Negative Stroma,nc
+TAAGGCAACATAAGAT-1,SCC,edge
+TAATACACAGTAGTAT-1,Lymphocyte Positive Stroma,nc
+TAATATTGAAATTCGC-1,Lymphocyte Negative Stroma,nc
+TAATGAAAGACCCTTG-1,Lymphocyte Negative Stroma,nc
+TACAACGCACAACTCA-1,SCC,transitory
+TACATAGGCATACACC-1,Keratin,nc
+TACATTTCTAACGTGC-1,Keratin,nc
+TACCGGCTCACTGCCC-1,Keratin,nc
+TACCGTGCCTCGGACC-1,Keratin,nc
+TACCTCAGTTGTCTGT-1,Lymphocyte Negative Stroma,nc
+TACGAACACGACTTCA-1,SCC,edge
+TACGACGCTTGCTGCG-1,SCC,transitory
+TACGACTGCCTCTTAG-1,SCC,transitory
+TACGAGAACTTCACGT-1,Lymphocyte Positive Stroma,nc
+TACGCAGTTCTTTCCT-1,SCC,transitory
+TACGCCATATTCTAAT-1,Keratin,nc
+TACGCCTCCATTCCGA-1,SCC,transitory
+TACGTTTACCGGCAAT-1,Lymphocyte Negative Stroma,nc
+TACTGCAATCAATTAC-1,SCC,edge
+TAGAAACCACTAAGTA-1,Lymphocyte Negative Stroma,nc
+TAGAGTCTAAGCGAAC-1,Lymphocyte Positive Stroma,nc
+TAGATATGGACTGGAA-1,SCC,core
+TAGCGTCCGGTGTGGT-1,SCC,nc
+TAGCGTTGGGTCTTAC-1,Keratin,nc
+TAGCTAAGTCCGGGAG-1,Lymphocyte Positive Stroma,nc
+TAGCTAGTGATGATGG-1,Lymphocyte Negative Stroma,nc
+TAGCTCGCCTGATAAC-1,SCC,core
+TAGGGTGTTTCAAGAG-1,Lymphocyte Positive Stroma,nc
+TAGGTGAGCCCTACTC-1,Lymphocyte Positive Stroma,nc
+TAGGTTCGAGTTCGTC-1,Keratin,nc
+TAGTACCTTAGTGGTC-1,Lymphocyte Positive Stroma,nc
+TAGTCCGCAGAGAATG-1,SCC,transitory
+TAGTCTAACAACGAGA-1,SCC,core
+TAGTCTGTGACGTTGC-1,SCC,edge
+TAGTGAGAAGTGGTTG-1,,
+TAGTGCCCTCCAGAGT-1,SCC,edge
+TAGTGTCAGAAACGGC-1,Lymphocyte Negative Stroma,nc
+TAGTTTATTCTTGCTT-1,Lymphocyte Negative Stroma,nc
+TATAAGTGAGGATAGC-1,Lymphocyte Positive Stroma,nc
+TATACACAGACGCCTT-1,SCC,core
+TATACACGCAAAGTAT-1,Lymphocyte Positive Stroma,nc
+TATACTCATGCGGCAA-1,Lymphocyte Negative Stroma,nc
+TATCACCCAACCGACC-1,SCC,transitory
+TATCACTTCGAGTAAC-1,Lymphocyte Positive Stroma,nc
+TATCGATGATTAAACG-1,Lymphocyte Positive Stroma,nc
+TATCTACCACAGCGGG-1,SCC,transitory
+TATGATAAATCTAACG-1,Lymphocyte Negative Stroma,nc
+TATGCTCCCTACTTAC-1,Lymphocyte Positive Stroma,nc
+TATGGATGTGCTACGC-1,Lymphocyte Positive Stroma,nc
+TATGGCCCGGCCTCGC-1,Lymphocyte Positive Stroma,nc
+TATGGGACCGAGCAGG-1,Keratin,nc
+TATGGGTACGTATCGT-1,Keratin,nc
+TATGGTCTGAGTAACA-1,Keratin,nc
+TATTCAATTCTAATCC-1,SCC,core
+TATTCCACTCAGCTCG-1,SCC,core
+TATTCGTGCCAGAATA-1,SCC,core
+TATTTGTTACCCTTTA-1,Lymphocyte Negative Stroma,nc
+TCAAACAACCGCGTCG-1,Lymphocyte Positive Stroma,nc
+TCAAACTTAGATTGTT-1,SCC,core
+TCAACCATGTTCGGGC-1,Lymphocyte Positive Stroma,nc
+TCAACGAGGAGACAAA-1,SCC,core
+TCACAGGGAATCGCAA-1,SCC,edge
+TCACAGGTTATTGGGC-1,SCC,edge
+TCACCCTCTTAAGATT-1,SCC,transitory
+TCACGCATTGTAGATC-1,SCC,edge
+TCACGGTCATCGCACA-1,Lymphocyte Negative Stroma,nc
+TCACGTGCCCGATTCA-1,Keratin,nc
+TCAGACGCTATAGAAG-1,SCC,transitory
+TCAGGTTCTTTGAGAA-1,Lymphocyte Positive Stroma,nc
+TCAGTACTGACCCGCG-1,Lymphocyte Positive Stroma,nc
+TCAGTAGGGACTATAA-1,SCC,edge
+TCATACTTACAGATCC-1,Lymphocyte Positive Stroma,nc
+TCATATGAGCTTTGTT-1,Cautery,nc
+TCATCACTCGAGCTCG-1,Lymphocyte Negative Stroma,nc
+TCCAACTTTAAATTCT-1,Lymphocyte Negative Stroma,nc
+TCCACAATGGTTTACG-1,Lymphocyte Positive Stroma,nc
+TCCAGAGCACCGGTTC-1,SCC,core
+TCCAGGCGAGTACGGT-1,SCC,core
+TCCCAAAGACGAAGGA-1,SCC,nc
+TCCCAGCTTTAGTCTG-1,Keratin,nc
+TCCCAGGCTTAGCTAA-1,Lymphocyte Positive Stroma,nc
+TCCCGCGTACTCCTGG-1,SCC,edge
+TCCCGGGTGTGCTGCT-1,Lymphocyte Negative Stroma,nc
+TCCCGTCAGTCCCGCA-1,Lymphocyte Positive Stroma,nc
+TCCCGTGTGCAATTTG-1,SCC,edge
+TCCCTGGCTCGCTGGA-1,Lymphocyte Negative Stroma,nc
+TCCGATAATTGCCATA-1,Lymphocyte Negative Stroma,nc
+TCCGATGACTGAGCTC-1,Lymphocyte Positive Stroma,nc
+TCCGATGGTGCGACAT-1,Lymphocyte Positive Stroma,nc
+TCCGCTTATCCCATTA-1,Keratin,nc
+TCCTAGCAAAGAAGCT-1,Lymphocyte Negative Stroma,nc
+TCCTCGGGCTGGGCTT-1,Keratin,nc
+TCCTCTACGAGATGGC-1,Lymphocyte Positive Stroma,nc
+TCCTTCAGTGGTCGAA-1,Lymphocyte Negative Stroma,nc
+TCCTTTCTTACGCTTA-1,SCC,core
+TCGAAATTTAGGACCA-1,Lymphocyte Positive Stroma,nc
+TCGAGACCAACACCGT-1,Keratin,nc
+TCGCAAAGATGCATTT-1,SCC,transitory
+TCGCATCCCTAAGTGT-1,Lymphocyte Negative Stroma,nc
+TCGCCGGTCGATCCGT-1,Lymphocyte Negative Stroma,nc
+TCGCTCGATATATTCC-1,SCC,edge
+TCGCTGTGCGTAAATC-1,Lymphocyte Negative Stroma,nc
+TCGTACCGACGTCAAG-1,Cautery,nc
+TCGTCCGCTGGCGTCT-1,Lymphocyte Positive Stroma,nc
+TCGTGTACTATGGATG-1,SCC,edge
+TCTACCGTCCACAAGC-1,SCC,edge
+TCTAGCATGCCCAGAA-1,Keratin,nc
+TCTAGTTATCAGAAGA-1,SCC,transitory
+TCTATCATGCAGTTAC-1,Lymphocyte Positive Stroma,nc
+TCTATCGGTCGCAACA-1,Lymphocyte Positive Stroma,nc
+TCTATTACGCTGGCGA-1,Lymphocyte Negative Stroma,nc
+TCTGCCAGAAACTGCA-1,SCC,edge
+TCTGCGTCCGGTTTCT-1,Lymphocyte Negative Stroma,nc
+TCTGGGTAGCGCTCAT-1,SCC,nc
+TCTTACAGAGGTACCG-1,Lymphocyte Negative Stroma,nc
+TCTTACGGCATCCGAC-1,Lymphocyte Positive Stroma,nc
+TCTTCGAATAGACGTT-1,SCC,transitory
+TCTTCGATACCAATAA-1,SCC,core
+TCTTGATGCGTAGCGA-1,SCC,edge
+TCTTGGTAACACCAAA-1,Lymphocyte Positive Stroma,nc
+TGACCCACGTTAGACA-1,SCC,edge
+TGACTATAATCCTTTC-1,Keratin,nc
+TGAGTAAATTAGCGTA-1,SCC,edge
+TGAGTGCCTCTTAAAT-1,Lymphocyte Negative Stroma,nc
+TGATCACCACACTGAC-1,Cautery,nc
+TGATCGGTTTGACCCT-1,Lymphocyte Positive Stroma,nc
+TGATCTCCGGCGCCAG-1,Lymphocyte Positive Stroma,nc
+TGATTCGTCTATCACT-1,Lymphocyte Positive Stroma,nc
+TGATTTATTAGCTGTG-1,SCC,nc
+TGATTTCCTCCTGACG-1,Lymphocyte Positive Stroma,nc
+TGCAAGAATGACGTAA-1,SCC,transitory
+TGCAGAGTACCGAGCA-1,SCC,edge
+TGCAGGATCGGCAAAG-1,Lymphocyte Positive Stroma,nc
+TGCATGGATCGGATCT-1,Lymphocyte Negative Stroma,nc
+TGCCACCTGGCGAAAC-1,Lymphocyte Positive Stroma,nc
+TGCCAGTACGTGGAGA-1,SCC,transitory
+TGCCATTACTAAAGAA-1,Lymphocyte Positive Stroma,nc
+TGCCCGTACCGTTAAA-1,SCC,edge
+TGCCTGACATCGGTCA-1,Lymphocyte Negative Stroma,nc
+TGCCTGATCAAACGAT-1,Lymphocyte Negative Stroma,nc
+TGCGACACCCTAGTGC-1,SCC,edge
+TGCGCAAAGCATTTGG-1,SCC,transitory
+TGCGCGATTAACGGAG-1,Lymphocyte Positive Stroma,nc
+TGCGGAGTAAAGGTGC-1,Lymphocyte Positive Stroma,nc
+TGCGTAAGAACCTGAT-1,Lymphocyte Negative Stroma,nc
+TGCGTTTGTTGACACT-1,SCC,edge
+TGCTCTTGAGAGTTTG-1,,nc
+TGCTGTTGAAGAACTC-1,Keratin,nc
+TGGAACCACTGACACA-1,SCC,edge
+TGGAAGAAGGGAACGT-1,SCC,core
+TGGAAGGATAAAGATG-1,Lymphocyte Positive Stroma,nc
+TGGACACCGTTGCTTG-1,Lymphocyte Negative Stroma,nc
+TGGACTGTTCGCTCAA-1,SCC,core
+TGGAGTGATGCGATGA-1,,nc
+TGGCAAACTAAATTAC-1,SCC,edge
+TGGCAAGCACAAGTCG-1,Cautery,nc
+TGGCAGATTACGATCA-1,SCC,edge
+TGGCAGCAGTAATAGT-1,Keratin,nc
+TGGCCGTATATTGACC-1,Lymphocyte Positive Stroma,nc
+TGGTCCCACGCTACGG-1,SCC,edge
+TGGTCTAGCTTACATG-1,Lymphocyte Negative Stroma,nc
+TGGTCTGTTGGGCGTA-1,Lymphocyte Negative Stroma,nc
+TGGTTCAACGGGTAAT-1,SCC,edge
+TGGTTCGTAGCAAAGG-1,Lymphocyte Positive Stroma,nc
+TGTACGAACAAATCCG-1,Keratin,nc
+TGTACGCTATCAGCTT-1,Lymphocyte Negative Stroma,nc
+TGTAGTGATCTATAAT-1,Lymphocyte Negative Stroma,nc
+TGTCCTAAGTCACCGC-1,Lymphocyte Negative Stroma,nc
+TGTGACTACGCCAGTC-1,Lymphocyte Positive Stroma,nc
+TGTGTCGCGAGTTGCA-1,Lymphocyte Positive Stroma,nc
+TGTTCCGCTTCCATGA-1,SCC,edge
+TGTTCGTATTGCGGTG-1,SCC,transitory
+TGTTCTTCCATTGACT-1,SCC,edge
+TGTTTCGGTACTTCTC-1,Lymphocyte Negative Stroma,nc
+TTAACACCTCGAACAT-1,Lymphocyte Negative Stroma,nc
+TTAACCAACCCTCCCT-1,Lymphocyte Negative Stroma,nc
+TTAAGCGCCTGACCCA-1,Lymphocyte Positive Stroma,nc
+TTAATGTAGACCAGGT-1,SCC,edge
+TTACAACTACGCATCC-1,Lymphocyte Positive Stroma,nc
+TTACATCGTGGCCTGG-1,Lymphocyte Positive Stroma,nc
+TTACCATTGATTACCC-1,Lymphocyte Negative Stroma,nc
+TTACCCTAACAGTCCT-1,Lymphocyte Positive Stroma,nc
+TTACTAAAGGACTTTA-1,SCC,edge
+TTACTGGGATATTTCA-1,SCC,edge
+TTAGAAGAACATGACT-1,Keratin,nc
+TTAGACGAGTCACCTC-1,SCC,edge
+TTAGCAACATGGATGT-1,Lymphocyte Positive Stroma,nc
+TTAGCTAATACGATCT-1,SCC,core
+TTATATACGCTGTCAC-1,SCC,edge
+TTATATTTGGCAATCC-1,SCC,edge
+TTATCGCCTGCGAAGC-1,Lymphocyte Negative Stroma,nc
+TTATCTGTATCATAAC-1,Lymphocyte Positive Stroma,nc
+TTATGAATGAAAGGGA-1,Keratin,nc
+TTATGACAAACTGGAT-1,Lymphocyte Positive Stroma,nc
+TTATTAGAGCGTGTTC-1,Keratin,nc
+TTCAAAGTCTCTAGCC-1,SCC,core
+TTCAACGACCCGACCG-1,Lymphocyte Negative Stroma,nc
+TTCACGAAAGGATCAC-1,Keratin,nc
+TTCACTTCCTAGAACG-1,Cautery,nc
+TTCCAATCAGAGCTAG-1,SCC,core
+TTCCAATCTGGCTATC-1,SCC,edge
+TTCCCGACGCTTCACT-1,Lymphocyte Negative Stroma,nc
+TTCCGCAGAGAAATAT-1,SCC,edge
+TTCCGCGTGAGGCGAT-1,SCC,transitory
+TTCCGGCCTTGAGGCT-1,Lymphocyte Negative Stroma,nc
+TTCGACAGAGCCCGTG-1,Keratin,nc
+TTCGACGGGAAGGGCG-1,Lymphocyte Positive Stroma,nc
+TTCGCACTCGCGTGCT-1,Lymphocyte Positive Stroma,nc
+TTCGCTATCTGACGTG-1,SCC,edge
+TTCGGCTAGAGATGGT-1,Lymphocyte Positive Stroma,nc
+TTCGGGACTAATCGCG-1,Keratin,nc
+TTCGTACTCCAGAACG-1,Lymphocyte Positive Stroma,nc
+TTCTACCTTTATGTTG-1,Lymphocyte Negative Stroma,nc
+TTCTATTAAACGCAGC-1,Cautery,nc
+TTCTGCCGCGCCTAGA-1,SCC,core
+TTCTGCGGGTTAGCGG-1,SCC,edge
+TTCTTAGTGAACGGTG-1,Lymphocyte Positive Stroma,nc
+TTCTTAGTGGCTCAGA-1,Lymphocyte Negative Stroma,nc
+TTCTTCGCAATAGAGC-1,Lymphocyte Negative Stroma,nc
+TTCTTTGGTCGCGACG-1,Lymphocyte Positive Stroma,nc
+TTGAACGAATCCTTTG-1,Lymphocyte Positive Stroma,nc
+TTGAAGAATTCCCAGG-1,SCC,edge
+TTGAATATGGACTTTC-1,SCC,edge
+TTGACTACCATATGGT-1,Lymphocyte Negative Stroma,nc
+TTGAGAGTACTGCTAA-1,Lymphocyte Negative Stroma,nc
+TTGATCTAACTTTGTC-1,Lymphocyte Positive Stroma,nc
+TTGATTATGCAGATGA-1,Lymphocyte Positive Stroma,nc
+TTGCACAATTCAGAAA-1,SCC,edge
+TTGCACGGAGCAGCAC-1,Lymphocyte Positive Stroma,nc
+TTGCATGCTGATCACG-1,SCC,core
+TTGCCCTGATCACGGG-1,Lymphocyte Negative Stroma,nc
+TTGCGCTCTCTCGCTT-1,Lymphocyte Negative Stroma,nc
+TTGCGGCATCAGAAAG-1,Lymphocyte Negative Stroma,nc
+TTGCGTCGGCCAACCG-1,Lymphocyte Negative Stroma,nc
+TTGCTCCCATACCGGA-1,Lymphocyte Positive Stroma,nc
+TTGCTGAAGGAACCAC-1,Lymphocyte Negative Stroma,nc
+TTGCTGATCATGTTCG-1,Keratin,nc
+TTGCTGCACCTATCCA-1,Lymphocyte Negative Stroma,nc
+TTGGATATCGTCTACG-1,SCC,transitory
+TTGGGACACTGCCCGC-1,SCC,edge
+TTGGTCACACTCGTAA-1,SCC,edge
+TTGTAATCCGTACTCG-1,Keratin,nc
+TTGTCGTTCAGTTACC-1,Lymphocyte Positive Stroma,nc
+TTGTGTTTCCCGAAAG-1,SCC,core
+TTGTTCAGTGTGCTAC-1,Lymphocyte Positive Stroma,nc
+TTGTTCTAGATACGCT-1,Lymphocyte Negative Stroma,nc

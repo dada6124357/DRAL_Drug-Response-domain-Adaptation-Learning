@@ -1,0 +1,9 @@
+{
+  "dataset": "GSE208253",
+  "sample": "sample_5",
+  "n_spots": 1678,
+  "histology": true,
+  "image_coordinate_scale": 0.0867566,
+  "raw_matrix_sha256": "1bdec713660e7f56c50eb8c01e3e8edf4d4794964079803af4f830430874ae98",
+  "source": "GSE208253; 10.6084/m9.figshare.20304456.v1"
+}
