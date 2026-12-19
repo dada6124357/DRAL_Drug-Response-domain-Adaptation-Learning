@@ -15,9 +15,9 @@ python -m pip install -r requirements-benchmarks.txt
 python DRAL/scripts/step00_prepare_inputs.py
 ```
 
-Step 00 extracts 30 inputs from the three [data-v1 archives](https://github.com/dada6124357/DRAL_Drug-Response-domain-Adaptation-Learning/releases/tag/data-v1) and downloads the two CCLE files directly from the Broad Institute. It also fetches seven Python modules at the exact scDEAL, SCAD and SpaRx revisions used here. The total download is about 2.06 GB. Allow about 4.2 GB for the archives and extracted inputs, plus room for the environment and generated results.
+Step 00 downloads the [study data](docs/DATA_SOURCES.md) from Sanger, Broad, NCBI GEO, Enrichr and Zenodo. It extracts four xenograft matrices and 16 tissue images. It verifies all 32 study inputs and seven pinned scDEAL, SCAD and SpaRx modules against the sizes and SHA-256 checksums in the [file manifest](docs/inputs.csv). A fresh installation downloads about 2.84 GB and uses about 3 GB of disk space, plus the environment and generated results.
 
-Step 00 checks file sizes and SHA-256 digests against [inputs.csv](docs/inputs.csv). It reuses verified files and cached archives. When it finishes, the terminal should show `Verified 39 files against docs/inputs.csv.` Run `python DRAL/scripts/step00_prepare_inputs.py --check` at any time to check the installation offline. For manual setup, see [Data sources](docs/DATA_SOURCES.md).
+The final message should read `Verified 39 files against docs/inputs.csv.` Run `python DRAL/scripts/step00_prepare_inputs.py --check` to check the installation offline. If a download fails, rerun Step 00 to reuse verified files, or use the [direct download links](docs/DATA_SOURCES.md#download-links) and rerun the same command.
 
 For DRAL alone, add `--skip-models` to Step 00. This prepares all 32 study inputs, including CCLE. Run Step 00 again without that option before comparing methods in Steps 06–10.
 

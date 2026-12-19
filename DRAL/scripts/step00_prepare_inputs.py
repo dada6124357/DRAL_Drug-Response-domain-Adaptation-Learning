@@ -1,7 +1,11 @@
 """Install the study inputs and the pinned comparator modules, or check a local installation."""
 import argparse
 import csv
+import gzip
 import hashlib
+import tarfile
+from http.client import HTTPException
+from io import BytesIO
 from pathlib import Path
 from shutil import copyfileobj
 from tempfile import TemporaryDirectory
@@ -12,12 +16,20 @@ from config import PROJECT
 
 ROOT = PROJECT.parent
 CACHE = ROOT / "release_assets"
-RELEASE = "https://github.com/dada6124357/DRAL_Drug-Response-domain-Adaptation-Learning/releases/download/data-v1"
 CHUNK = 1024 * 1024
+
+
+def study_stream(stream, path, row):
+    # Enrichr serves LF. The study's GMT was saved with Windows line endings.
+    if path.suffix == ".gmt":
+        data = stream.read(int(row["bytes"]) + 1)
+        return BytesIO(data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+    return stream
 
 
 def copy_verified(stream, path, row):
     """Publish the file only after both the length and the digest match."""
+    stream = study_stream(stream, path, row)
     path.parent.mkdir(parents=True, exist_ok=True)
     digest = hashlib.sha256()
     expected = int(row["bytes"])
@@ -34,32 +46,69 @@ def copy_verified(stream, path, row):
         temp.replace(path)
 
 
-def unpack(archive, entries):
+def reuse_local_bundles(pending):
+    """Accept local copies of the original DRAL bundles when available."""
+    for archive in CACHE.glob("DRAL-*.zip"):
+        with ZipFile(archive) as bundle:
+            for name in pending.keys() & set(bundle.namelist()):
+                with bundle.open(name) as stream:
+                    copy_verified(stream, PROJECT / name, pending[name])
+                del pending[name]
+
+
+def unpack_visium(archive, entries):
     with ZipFile(archive) as bundle:
-        for path, row in entries:
-            name = row["path_under_DRAL"]
-            if name not in bundle.namelist() or bundle.getinfo(name).file_size != int(row["bytes"]):
+        for row in entries:
+            name = row["member"]
+            if bundle.getinfo(name).file_size != int(row["bytes"]):
                 raise ValueError(f"Missing or incorrect archive member {name}")
             with bundle.open(name) as stream:
-                copy_verified(stream, path, row)
+                copy_verified(stream, PROJECT / row["path_under_DRAL"], row)
 
 
-def install_archive(name, entries):
-    archive = CACHE / name
+def install_visium(url, entries):
+    archive = CACHE / url.rsplit("/", 1)[-1]
     if archive.is_file():
         print(f"Reading {archive}", flush=True)
-        unpack(archive, entries)
+        unpack_visium(archive, entries)
         return
 
-    url = f"{RELEASE}/{name}"
     print(f"Downloading {url}", flush=True)
     CACHE.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=CACHE) as folder:
         temp = Path(folder) / "archive.part"
         with urlopen(url, timeout=120) as response, temp.open("wb") as out:
             copyfileobj(response, out, length=CHUNK)
-        unpack(temp, entries)
+        unpack_visium(temp, entries)
         temp.replace(archive)
+
+
+def unpack_geo_images(archive, entries):
+    """The same GEO tar supplies the HDF5 count matrices and the tissue images."""
+    with tarfile.open(archive) as bundle:
+        for row in entries:
+            with bundle.extractfile(row["member"]) as member:
+                with gzip.GzipFile(fileobj=member) as image:
+                    copy_verified(image, PROJECT / row["path_under_DRAL"], row)
+
+
+def install(pending, files):
+    reuse_local_bundles(pending)
+    archives = {}
+    for name, row in pending.items():
+        url = row["source"]
+        if row["member"]:
+            archives.setdefault(url, []).append(row)
+            continue
+        print(f"Downloading {url}", flush=True)
+        with urlopen(url, timeout=120) as stream:
+            copy_verified(stream, PROJECT / name, row)
+
+    for url, entries in archives.items():
+        if url in files:
+            unpack_geo_images(files[url], entries)
+        else:
+            install_visium(url, entries)
 
 
 def main():
@@ -70,38 +119,35 @@ def main():
 
     with (ROOT / "docs/inputs.csv").open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
+    files = {row["source"]: PROJECT / row["path_under_DRAL"] for row in rows if not row["member"]}
     pending = {}
     problems = []
     count = 0
     for row in rows:
-        source = row["source"]
         if args.skip_models and row["path_under_DRAL"].startswith("src/model_prototypes/"):
             continue
         count += 1
         path = PROJECT / row["path_under_DRAL"]
         if path.is_file():
-            with path.open("rb") as stream:
+            with path.open("rb") as raw:
+                stream = study_stream(raw, path, row)
+                size = stream.seek(0, 2)
+                stream.seek(0)
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
-            if path.stat().st_size != int(row["bytes"]) or digest != row["sha256"]:
+            if size != int(row["bytes"]) or digest != row["sha256"]:
                 problems.append(f"Unexpected file version at {path}. Move it aside before retrying.")
         elif args.check:
             problems.append(f"Missing {path}")
         else:
-            pending.setdefault(source, []).append((path, row))
+            pending[row["path_under_DRAL"]] = row
     if problems:
         raise SystemExit("\n".join(problems))
 
-    for source, entries in pending.items():
+    if pending:
         try:
-            if source.startswith("https://"):
-                for path, row in entries:
-                    print(f"Downloading {path.relative_to(PROJECT)}", flush=True)
-                    with urlopen(source, timeout=120) as stream:
-                        copy_verified(stream, path, row)
-            else:
-                install_archive(source, entries)
-        except (OSError, BadZipFile, ValueError) as exc:
-            raise SystemExit(f"Could not install {source}. {exc}\nSee docs/DATA_SOURCES.md and rerun Step 00.") from exc
+            install(pending, files)
+        except (OSError, HTTPException, BadZipFile, tarfile.TarError, KeyError, ValueError) as exc:
+            raise SystemExit(f"Input preparation failed. {exc}\nSee docs/DATA_SOURCES.md and rerun Step 00.") from exc
 
     print(f"Verified {count} files against docs/inputs.csv.")
 

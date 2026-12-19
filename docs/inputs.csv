@@ -1,40 +1,40 @@
-path_under_DRAL,bytes,sha256,pixels,source
-src/GDSC/GDSC1_fitted_dose_response_27Oct23.xlsx,30348857,6dfad242263d93b6814cc51146b15346d3c69abe1aba834a0977ba9e3fd3b6a5,,DRAL-bulk.zip
-src/GDSC/GDSC2_fitted_dose_response_27Oct23.xlsx,22112537,0e99120a14a003dcbd3c27c020f1cfd35e38ee091067a2406f66c0d4dbc1c899,,DRAL-bulk.zip
-src/GDSC/rnaseq_merged_20260323.zip,1291769946,d2a6acd70647cc4098a990cdedaca564c74411a87385b6f0d33e8081ce27b4c9,,DRAL-bulk.zip
-src/CCLE/CCLE_RNAseq_rsem_genes_tpm_20180929.txt.gz,66221681,612d2e6087364fa89d57e22676a1429f58fa3bf001dfbbe1b16addb9102c651b,,https://data.broadinstitute.org/ccle/CCLE_RNAseq_rsem_genes_tpm_20180929.txt.gz
-src/CCLE/CCLE_NP24.2009_Drug_data_2015.02.24.csv,2393993,9dce1a7d4c27627bcb3b5c2e6d14873955aac2906e5d44ad344c265a491404e5,,https://data.broadinstitute.org/ccle_legacy_data/pharmacological_profiling/CCLE_NP24.2009_Drug_data_2015.02.24.csv
-data/single_cell/GSE131984/raw/GSE131984_scRNA_counts.txt.gz,20097911,085057243fce6e068e442ade0ed531854ad70bc1c380052ec0a0e6eb0fd7280d,,DRAL-single-cell.zip
-data/single_cell/GSE131984/raw/GSE131984_scRNA_metadata.txt.gz,68084,6e059f3f6c154818131debc61bd15bfee297bb5448aac2d30a0e562f762d3224,,DRAL-single-cell.zip
-data/single_cell/GSE163836/GSE163836_IBC_sc10x_raw_counts.RData.gz,94350526,8513b602fd6f1c94439ccc385c1acf39fb3de5bfb4e5b8077016d37a5038c03a,,DRAL-single-cell.zip
-data/single_cell/GSE298567/GSE298567_RAW.tar,67850240,8f63343d035160e12167e1c911385fc3bada2973bdb49e371db9fc0e28f58c0c,,DRAL-single-cell.zip
-data/single_cell/GSE140440/GSE140440_RAW.tar,173547520,1c177ca37bba37eed880e8b5175cda5825850d326b1a438a108eb55923c03de5,,DRAL-single-cell.zip
-data/fig3_reference/MSigDB_Hallmark_2020.gmt,44284,505fdf0d3ea747d79abe68d59352dae144d19305629fd305338bfdf231e7a87a,,DRAL-single-cell.zip
-data/spatial/GSE208253_RAW.tar,160829440,79fd435a26078d2dff32a3ed9baf9af7461920f813c9c7b8abb50cc06ee586c3,,DRAL-spatial.zip
-data/spatial/E_MTAB_11720/A1.h5,7339744,4e4829573a4c248c5ebbb3460cc0d593892945f697dc2c1be05028ec7625e00b,,DRAL-spatial.zip
-data/spatial/E_MTAB_11720/B1.h5,8151591,64d13361b05adb983ca284244678e8154f54c0299e104d1a5d2aa6c7c501b478,,DRAL-spatial.zip
-data/spatial/E_MTAB_11720/C1.h5,11391780,9e46382bf1d051c1337075330702a1cb0f18a0c6da458769ef01f772bc7afd6b,,DRAL-spatial.zip
-data/spatial/E_MTAB_11720/D1.h5,11333642,3c1ee265851251d8f717a2c363e20a72b344d34cd0b60a9a39638c3d136ee944,,DRAL-spatial.zip
-data/spatial/tissues/E_MTAB_11720/A1/histology.png,4804983,6dbde795dbafe27c8b1a01444b2c06c49a9033471f82cc47b37c1ad1e0b60797,1901 x 2000,DRAL-spatial.zip
-data/spatial/tissues/E_MTAB_11720/B1/histology.png,5087445,9daaf7a9132bd01c28ce3e218c7caa090c18dc032bdf6190a786e603ed7ec171,1977 x 2000,DRAL-spatial.zip
-data/spatial/tissues/E_MTAB_11720/C1/histology.png,6414314,c603fd8474ecfc419e6157d442c26f1c6aa17b831eb41b0c60906ac7a89ebf52,1900 x 2000,DRAL-spatial.zip
-data/spatial/tissues/E_MTAB_11720/D1/histology.png,6169959,a68eac1958b4e9e5f9a816683629bfda3f5cd1c09cb2bfe843eff714ddf4131f,1900 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_1/histology.png,6099372,daff1a04a3d95e2eadfeed1ee7f2790eff182ca2b687ef579ae4f4b654e1e534,1970 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_10/histology.png,5391190,88db57a8e63c4dfe73e825c768809c0d1ec8b5c5d80517a449f78ccf661266cb,1999 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_11/histology.png,5022662,3167151146ddfb520a1acdfe6403e71bac73d98ae38492540339379fefea5930,1999 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_12/histology.png,4517027,59551c6e10069d8d67b04401dfeeed96aa68db23385fe65cd9f532905a730973,1986 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_2/histology.png,6337344,c7f2c77d6606b434e5a5947711eae347833240017241c4532da0f87876f8b92c,1974 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_3/histology.png,5855505,9ad1b2ea81331d006111a6a44ba07b211c88384a2fd90ce92992c2ccdd2008e1,1966 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_4/histology.png,6212184,569ac19e6a1124ffacfe35ee7bf3e106a88727caa5ccc2c8e5dfc142fab58f8d,1929 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_5/histology.png,4940458,a9adaf23e919affd4ea096829d6ac0a0275f71c1174f216524f2f05400e8c6f8,1965 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_6/histology.png,6112926,8090011a941b3547132f62750b66ae521b63b5dbbc92b53a23a8c3d7f8352df3,1982 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_7/histology.png,5898609,07075714e3825e4b3bfa678acb1e34e3ee9f75214f5715bf8ebf235e7b5ddb0c,1966 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_8/histology.png,5708903,70b5251c40d141164b1376a8dbfef2ba60980553085fbb751f4efb0c9dcab5a1,1974 x 2000,DRAL-spatial.zip
-data/spatial/tissues/GSE208253/sample_9/histology.png,6541755,e591b741ae342565751ada2a61a364ecba193ac0da9d7dea255c9b4116a844ee,2000 x 2000,DRAL-spatial.zip
-src/model_prototypes/scDEAL/scDEAL/models.py,20909,f0fac6afea446e7b2b1823b8d9f38597fc9e3e138e1d0973bc11b7d215207211,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/models.py
-src/model_prototypes/scDEAL/scDEAL/sampling.py,741,f08f81ff4c63be8ff040c8ea6de616fee6421dce48a9d6a38c2cb6b2399b2219,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/sampling.py
-src/model_prototypes/scDEAL/scDEAL/trainers.py,32469,d8a9c7b5f480a88fd41ff662f9ce1d7bc3c0298003713a41fbeae6c8513c536e,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/trainers.py
-src/model_prototypes/scDEAL/scDEAL/DaNN/mmd.py,6864,efbe4dc7a6092c656bc514ddc3ec9848fd14a762013c9625e17ce45d7401f3c1,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/DaNN/mmd.py
-src/model_prototypes/SCAD/SCAD/model/SCADmodules.py,4554,35a13a33648b6f194e7df00564845512ce33fde0ec75551c2b970035e4015615,,https://raw.githubusercontent.com/CompBioT/SCAD/fa145688a989e20b45f7db9d8a502b96ab2807a2/model/SCADmodules.py
-src/model_prototypes/SpaRx/SpaRx/model.py,15723,e436cbe0ae91077c35849c63f651644decf20b70c7a14e869cd4265286faa916,,https://raw.githubusercontent.com/QSong-github/SpaRx/d8468d2506dfa0019282863a80dc00896835967c/model.py
-src/model_prototypes/SpaRx/SpaRx/utils/helper.py,2100,e9b5756ef44502bdec99ad8ce137d7d6ed27f558a95c33c234a85c5a4f4024ba,,https://raw.githubusercontent.com/QSong-github/SpaRx/d8468d2506dfa0019282863a80dc00896835967c/utils/helper.py
+path_under_DRAL,bytes,sha256,pixels,source,member
+src/GDSC/GDSC1_fitted_dose_response_27Oct23.xlsx,30348857,6dfad242263d93b6814cc51146b15346d3c69abe1aba834a0977ba9e3fd3b6a5,,https://cmp.cog.sanger.ac.uk/download/GDSC1_fitted_dose_response_27Oct23.xlsx,
+src/GDSC/GDSC2_fitted_dose_response_27Oct23.xlsx,22112537,0e99120a14a003dcbd3c27c020f1cfd35e38ee091067a2406f66c0d4dbc1c899,,https://cmp.cog.sanger.ac.uk/download/GDSC2_fitted_dose_response_27Oct23.xlsx,
+src/GDSC/rnaseq_merged_20260323.zip,1291769946,d2a6acd70647cc4098a990cdedaca564c74411a87385b6f0d33e8081ce27b4c9,,https://cog.sanger.ac.uk/cmp/download/rnaseq_merged_20260323.zip,
+src/CCLE/CCLE_RNAseq_rsem_genes_tpm_20180929.txt.gz,66221681,612d2e6087364fa89d57e22676a1429f58fa3bf001dfbbe1b16addb9102c651b,,https://data.broadinstitute.org/ccle/CCLE_RNAseq_rsem_genes_tpm_20180929.txt.gz,
+src/CCLE/CCLE_NP24.2009_Drug_data_2015.02.24.csv,2393993,9dce1a7d4c27627bcb3b5c2e6d14873955aac2906e5d44ad344c265a491404e5,,https://data.broadinstitute.org/ccle_legacy_data/pharmacological_profiling/CCLE_NP24.2009_Drug_data_2015.02.24.csv,
+data/single_cell/GSE131984/raw/GSE131984_scRNA_counts.txt.gz,20097911,085057243fce6e068e442ade0ed531854ad70bc1c380052ec0a0e6eb0fd7280d,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131984/suppl/GSE131984_scRNA_counts.txt.gz,
+data/single_cell/GSE131984/raw/GSE131984_scRNA_metadata.txt.gz,68084,6e059f3f6c154818131debc61bd15bfee297bb5448aac2d30a0e562f762d3224,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE131nnn/GSE131984/suppl/GSE131984_scRNA_metadata.txt.gz,
+data/single_cell/GSE163836/GSE163836_IBC_sc10x_raw_counts.RData.gz,94350526,8513b602fd6f1c94439ccc385c1acf39fb3de5bfb4e5b8077016d37a5038c03a,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE163nnn/GSE163836/suppl/GSE163836_IBC_sc10x_raw_counts.RData.gz,
+data/single_cell/GSE298567/GSE298567_RAW.tar,67850240,8f63343d035160e12167e1c911385fc3bada2973bdb49e371db9fc0e28f58c0c,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE298nnn/GSE298567/suppl/GSE298567_RAW.tar,
+data/single_cell/GSE140440/GSE140440_RAW.tar,173547520,1c177ca37bba37eed880e8b5175cda5825850d326b1a438a108eb55923c03de5,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE140nnn/GSE140440/suppl/GSE140440_RAW.tar,
+data/fig3_reference/MSigDB_Hallmark_2020.gmt,44284,505fdf0d3ea747d79abe68d59352dae144d19305629fd305338bfdf231e7a87a,,https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020,
+data/spatial/GSE208253_RAW.tar,160829440,79fd435a26078d2dff32a3ed9baf9af7461920f813c9c7b8abb50cc06ee586c3,,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,
+data/spatial/E_MTAB_11720/A1.h5,7339744,4e4829573a4c248c5ebbb3460cc0d593892945f697dc2c1be05028ec7625e00b,,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_A1_Hybrid/filtered_feature_bc_matrix.h5
+data/spatial/E_MTAB_11720/B1.h5,8151591,64d13361b05adb983ca284244678e8154f54c0299e104d1a5d2aa6c7c501b478,,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_B1_Hybrid/filtered_feature_bc_matrix.h5
+data/spatial/E_MTAB_11720/C1.h5,11391780,9e46382bf1d051c1337075330702a1cb0f18a0c6da458769ef01f772bc7afd6b,,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_C1_Hybrid/filtered_feature_bc_matrix.h5
+data/spatial/E_MTAB_11720/D1.h5,11333642,3c1ee265851251d8f717a2c363e20a72b344d34cd0b60a9a39638c3d136ee944,,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_D1_Hybrid/filtered_feature_bc_matrix.h5
+data/spatial/tissues/E_MTAB_11720/A1/histology.png,4804983,6dbde795dbafe27c8b1a01444b2c06c49a9033471f82cc47b37c1ad1e0b60797,1901 x 2000,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_A1_Hybrid/spatial/tissue_hires_image.png
+data/spatial/tissues/E_MTAB_11720/B1/histology.png,5087445,9daaf7a9132bd01c28ce3e218c7caa090c18dc032bdf6190a786e603ed7ec171,1977 x 2000,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_B1_Hybrid/spatial/tissue_hires_image.png
+data/spatial/tissues/E_MTAB_11720/C1/histology.png,6414314,c603fd8474ecfc419e6157d442c26f1c6aa17b831eb41b0c60906ac7a89ebf52,1900 x 2000,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_C1_Hybrid/spatial/tissue_hires_image.png
+data/spatial/tissues/E_MTAB_11720/D1/histology.png,6169959,a68eac1958b4e9e5f9a816683629bfda3f5cd1c09cb2bfe843eff714ddf4131f,1900 x 2000,https://zenodo.org/records/7793566/files/Visium_rawdata_MB.zip,Visium_rawdata_MB/Visium8_D1_Hybrid/spatial/tissue_hires_image.png
+data/spatial/tissues/GSE208253/sample_1/histology.png,6099372,daff1a04a3d95e2eadfeed1ee7f2790eff182ca2b687ef579ae4f4b654e1e534,1970 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339631_s1_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_10/histology.png,5391190,88db57a8e63c4dfe73e825c768809c0d1ec8b5c5d80517a449f78ccf661266cb,1999 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339640_s10_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_11/histology.png,5022662,3167151146ddfb520a1acdfe6403e71bac73d98ae38492540339379fefea5930,1999 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339641_s11_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_12/histology.png,4517027,59551c6e10069d8d67b04401dfeeed96aa68db23385fe65cd9f532905a730973,1986 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339642_s12_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_2/histology.png,6337344,c7f2c77d6606b434e5a5947711eae347833240017241c4532da0f87876f8b92c,1974 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339632_s2_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_3/histology.png,5855505,9ad1b2ea81331d006111a6a44ba07b211c88384a2fd90ce92992c2ccdd2008e1,1966 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339633_s3_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_4/histology.png,6212184,569ac19e6a1124ffacfe35ee7bf3e106a88727caa5ccc2c8e5dfc142fab58f8d,1929 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339634_s4_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_5/histology.png,4940458,a9adaf23e919affd4ea096829d6ac0a0275f71c1174f216524f2f05400e8c6f8,1965 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339635_s5_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_6/histology.png,6112926,8090011a941b3547132f62750b66ae521b63b5dbbc92b53a23a8c3d7f8352df3,1982 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339636_s6_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_7/histology.png,5898609,07075714e3825e4b3bfa678acb1e34e3ee9f75214f5715bf8ebf235e7b5ddb0c,1966 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339637_s7_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_8/histology.png,5708903,70b5251c40d141164b1376a8dbfef2ba60980553085fbb751f4efb0c9dcab5a1,1974 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339638_s8_tissue_hires_image.png.gz
+data/spatial/tissues/GSE208253/sample_9/histology.png,6541755,e591b741ae342565751ada2a61a364ecba193ac0da9d7dea255c9b4116a844ee,2000 x 2000,https://ftp.ncbi.nlm.nih.gov/geo/series/GSE208nnn/GSE208253/suppl/GSE208253_RAW.tar,GSM6339639_s9_tissue_hires_image.png.gz
+src/model_prototypes/scDEAL/scDEAL/models.py,20909,f0fac6afea446e7b2b1823b8d9f38597fc9e3e138e1d0973bc11b7d215207211,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/models.py,
+src/model_prototypes/scDEAL/scDEAL/sampling.py,741,f08f81ff4c63be8ff040c8ea6de616fee6421dce48a9d6a38c2cb6b2399b2219,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/sampling.py,
+src/model_prototypes/scDEAL/scDEAL/trainers.py,32469,d8a9c7b5f480a88fd41ff662f9ce1d7bc3c0298003713a41fbeae6c8513c536e,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/trainers.py,
+src/model_prototypes/scDEAL/scDEAL/DaNN/mmd.py,6864,efbe4dc7a6092c656bc514ddc3ec9848fd14a762013c9625e17ce45d7401f3c1,,https://raw.githubusercontent.com/OSU-BMBL/scDEAL/c0efdbca505e99a6b0293163fdf487cc7a96d1ad/DaNN/mmd.py,
+src/model_prototypes/SCAD/SCAD/model/SCADmodules.py,4554,35a13a33648b6f194e7df00564845512ce33fde0ec75551c2b970035e4015615,,https://raw.githubusercontent.com/CompBioT/SCAD/fa145688a989e20b45f7db9d8a502b96ab2807a2/model/SCADmodules.py,
+src/model_prototypes/SpaRx/SpaRx/model.py,15723,e436cbe0ae91077c35849c63f651644decf20b70c7a14e869cd4265286faa916,,https://raw.githubusercontent.com/QSong-github/SpaRx/d8468d2506dfa0019282863a80dc00896835967c/model.py,
+src/model_prototypes/SpaRx/SpaRx/utils/helper.py,2100,e9b5756ef44502bdec99ad8ce137d7d6ed27f558a95c33c234a85c5a4f4024ba,,https://raw.githubusercontent.com/QSong-github/SpaRx/d8468d2506dfa0019282863a80dc00896835967c/utils/helper.py,
