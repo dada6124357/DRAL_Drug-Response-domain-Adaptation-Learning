@@ -27,3 +27,10 @@ release_assets/
 !DRAL/reference/**/*.csv
 !DRAL/reference/**/*.csv.gz
 !docs/*.csv
+
+# Generated benchmark data and downloaded dependencies
+/DRAL/experiments/review/inputs/
+/DRAL/experiments/review/scores/
+/DRAL/experiments/review/tables/
+/DRAL/experiments/review/figures/
+/DRAL/experiments/review/CSGDA-code/

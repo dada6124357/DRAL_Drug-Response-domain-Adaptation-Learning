@@ -59,6 +59,8 @@ Step 00 retrieves the imported Python modules directly from the following revisi
 | SCAD | [fa14568](https://github.com/CompBioT/SCAD/tree/fa145688a989e20b45f7db9d8a502b96ab2807a2) | `SCAD/SCAD/` |
 | SpaRx | [d8468d2](https://github.com/QSong-github/SpaRx/tree/d8468d2506dfa0019282863a80dc00896835967c) | `SpaRx/SpaRx/` |
 
+The [CSGDA downloader](../DRAL/experiments/review/step00_fetch_csgda.py) retrieves four files from [commit fbf1ebe](https://github.com/yanfen-git/CSGDA-code/tree/fbf1ebef4eb89af2161cb3dbabdd5811dbc41454) and checks their SHA-256 digests.
+
 ## Reference outputs
 
-[Single-cell outputs](../DRAL/reference/benchmark) include the averaged standardized score for each evaluation cell and method, the corresponding class, study summaries, held-out source means and Table S7. [Spatial outputs](../DRAL/reference/spatial) provide ensemble spot scores, tissue annotations, section AUROCs and subject-level summaries. [Biological results](../DRAL/reference/biology) include all tested Hallmark terms, mouse program summaries and paired patient contrasts. Generated training artifacts stay under the ignored local results directory.
+[Method-specific predictions and comparisons](../DRAL/experiments/review/reference_tables) reproduce Figure 2. [Shared-panel outputs](../DRAL/reference/benchmark) include the averaged standardized score for each evaluation cell and method, the corresponding class, study summaries, bulk ensemble AUROCs (Table S3) and diagnostic results. [Spatial outputs](../DRAL/reference/spatial) provide ensemble spot scores, tissue annotations, section AUROCs and subject-level summaries. [Biological results](../DRAL/reference/biology) include all tested Hallmark terms, mouse program summaries and paired patient contrasts. Generated training artifacts stay under the ignored local results directory.
