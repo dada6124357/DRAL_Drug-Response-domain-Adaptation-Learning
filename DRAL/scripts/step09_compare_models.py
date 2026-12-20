@@ -130,7 +130,7 @@ def main():
     runs.to_csv(SCORES / "seed_metrics.csv", index=False)
     aggregate = runs.groupby(["task", "method"], sort=False)[["AUROC", "F1"]].agg(["mean", "std"])
     aggregate.columns = ["AUROC_mean", "AUROC_sd", "F1_mean", "F1_sd"]
-    aggregate.to_csv(SCORES / "table_s7.csv")
+    aggregate.to_csv(SCORES / "shared_panel_seed_summary.csv")
     pd.concat(predictions, ignore_index=True).to_csv(SCORES / "cell_predictions.csv", index=False)
     summary.to_csv(SCORES / "summary.csv", index=False)
     print(summary.round(5).to_string(index=False))

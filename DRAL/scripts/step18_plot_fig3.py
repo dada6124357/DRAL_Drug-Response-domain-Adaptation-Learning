@@ -57,7 +57,16 @@ def plot_compartments(ax, test):
     summary = pd.read_csv(BIO / "gse208253_pathology_breakdown.csv", index_col="category")
     other = summary.drop([SQUAMOUS_LABEL, OTHER])
     classes = summary.loc[[SQUAMOUS_LABEL, OTHER, *other.index]]
-    names = ["SCC & squamous epithelium", "All non-epithelial", *other.index]
+    display_names = {
+        SQUAMOUS_LABEL: "SCC and other squamous epithelium",
+        OTHER: "All non-epithelial tissue",
+        "Lymphocyte Positive Muscles": "Lymphocyte-positive muscle",
+        "Lymphocyte Negative Stroma": "Lymphocyte-negative stroma",
+        "Lymphocyte Positive Stroma": "Lymphocyte-positive stroma",
+        "Glandular Stroma": "Glandular stroma",
+        "Artery/Vein": "Artery or vein",
+    }
+    names = [display_names.get(name, name) for name in classes.index]
     labels = [f"{name} (n={n})" for name, n in zip(names, classes.patients, strict=True)]
     y = np.arange(len(classes))
     ax.set_title("D  DRAL scores by tissue compartment", loc="left", weight="bold", pad=10)

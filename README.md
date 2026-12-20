@@ -2,11 +2,11 @@
 
 Drug Response Domain Adaptation Learning (DRAL) transfers drug response signatures from bulk cell lines to single cells and spatial transcriptomes. This repository accompanies **DRAL transfers drug response signatures from bulk cell lines to single cells and spatial transcriptomes**.
 
-[Run from source data](#run-from-source-data) · [Check the published results](#check-the-published-results) · [Data sources and versions](docs/DATA_SOURCES.md)
+[Run from source data](#run-from-source-data) · [Verify reference results](#verify-reference-results) · [Data sources and versions](docs/DATA_SOURCES.md)
 
 ## Run from source data
 
-Download the code and open a terminal in the directory containing this README. Run the commands below in order. We used Python 3.13.3 on Windows with PyTorch 2.6.0 and CUDA 12.4. The scripts use CUDA when available and fall back to the CPU. Start with a fresh Python environment.
+Download the code and open a terminal in the directory containing this README. Run the commands below in order. We used Python 3.13.3 on Windows with PyTorch 2.6.0 and CUDA 12.4. The scripts use CUDA when available and fall back to the CPU. Start with a fresh Python environment. For the SpaRx benchmark, install R 4.5 and Seurat 5.3.0 and place Rscript on PATH or set the RSCRIPT environment variable to its full path. The reference checks below use Python only.
 
 ### 00 · Install dependencies and prepare inputs
 
@@ -40,23 +40,27 @@ python DRAL/scripts/step04_train_dral.py
 python DRAL/scripts/step05_evaluate_dral.py
 ```
 
-Step 04 fits the expression transform (LHRT) on training or adaptation profiles, trains the transfer model with CORAL, and selects each checkpoint by bulk validation AUROC. Evaluation cells query the expression neighborhood learned from adaptation cells. Step 05 writes per-task results and the mean held-out bulk AUROC to `DRAL/results/`.
+Step 04 fits the expression transform (LHRT) on training or adaptation profiles, trains the transfer model with CORAL, and selects each checkpoint by bulk validation AUROC. Evaluation cells query the expression neighborhood learned from adaptation cells. Step 05 aligns independent bulk test lines by ID and averages the five classifier margins for each line before computing AUROC. For single cells, it averages standardized scores across the five fits. The per-task file `DRAL/results/task_metrics.csv` reports target AUROC, AP and F1 alongside bulk `source_test_AUROC`.
+
+**Table S3** · Compare `DRAL/results/source_test_mean.csv` with the [bulk ensemble reference](DRAL/reference/benchmark/source_test_mean.csv). The 11 AUROCs range from 0.729 to 0.791. EDR and BT474 round to 0.789 and 0.790 respectively.
 
 For a first run, try `python DRAL/scripts/step04_train_dral.py --task GSE131984`. Run the full Step 04 before Step 05. The model settings and five seeds are in [config.py](DRAL/scripts/config.py).
 
-### 06–10 · Compare four methods and draw Figure 2
+### 06–10 · Optional shared-panel comparison
+
+Steps 06–09 reproduce the shared-panel controls for Table S16A. Step 10 draws the historical four-method figure. For the manuscript, continue to Step 11 and run the [five-method benchmark](#figure-2-and-component-comparisons) after the spatial workflow.
+
+<details>
+<summary>Recompute the shared-panel control</summary>
 
 ```bash
 python DRAL/scripts/step06_train_scdeal.py
 python DRAL/scripts/step07_train_scad.py
 python DRAL/scripts/step08_train_sparx.py
 python DRAL/scripts/step09_compare_models.py
-python DRAL/scripts/step10_plot_fig2.py
 ```
 
-The four methods use the same partitions and bootstrap samples. For each fit, Step 09 standardizes scores against its adaptation population. It averages the five standardized scores and classifies cells at a threshold of zero.
-
-**Check**  `DRAL/results/benchmark/task_metrics.csv` has 44 rows. `summary.csv` contains study means and `table_s7.csv` contains means and sample standard deviations across fits. Step 10 writes the AUROC and F1 panels to `DRAL/figures/`.
+</details>
 
 ### 11–12 · Test Hallmark enrichment and draw Figure 3A
 
@@ -95,16 +99,21 @@ Step 16 joins tissue annotations to the predictions. It calculates section AUROC
 
 **Check**  Look in `DRAL/results/spatial/` for 80 section-level AUROCs and in `DRAL/results/biology/` for the two paired tests. The plots appear in `DRAL/figures/` when you run the plotting steps.
 
-## Check the published results
+## Figure 2 and component comparisons
 
-The [reference tables](DRAL/reference) contain ensemble predictions and summary statistics. To recompute the main metrics and draw Figures 2 and 3 directly from these files, run the following commands in a fresh environment.
+After Steps 00–05 and 13–16, follow the [benchmark commands](DRAL/experiments/review/README.md) to run DRAL, scDEAL, SCAD, SpaRx, CSGDA, four component comparisons and spatial controls. The benchmark has its own numbered scripts. Its Step 00 retrieves the pinned CSGDA modules and marker sets. Step 11 writes the manuscript figure to `DRAL/experiments/review/figures/`.
+
+## Verify reference results
+
+From the repository root, run the following commands on CPU with the included test data. The checks require no study downloads or model fitting.
 
 ```bash
-python -m pip install -r requirements-reference.txt
-python DRAL/scripts/check_reference.py --plot
+python -m pip install -r requirements.txt
+python DRAL/scripts/check_reference.py
+python DRAL/experiments/review/check_revision.py
 ```
 
-Use `python DRAL/scripts/check_reference.py` for the numerical checks alone. After Step 00, `python DRAL/scripts/check_reference.py --with-images` also draws Figures 4, 5 and S1–S4. These plots go to `DRAL/figures/reference/`. The checks cover the 44 task–method results, 16 study–method means, 80 section AUROCs, subject averages and confidence intervals, mouse program trends and both paired tests.
+The first command after installation checks the shared-panel controls and spatial results. The last command recomputes AUROC, AP and F1 for 99 task–method combinations on 3,402 cells and redraws Figure 2 in `DRAL/experiments/review/figures/reference/`.
 
 | Endpoint | Unit | DRAL result |
 | --- | --- | --- |
@@ -114,8 +123,8 @@ Use `python DRAL/scripts/check_reference.py` for the numerical checks alone. Aft
 | SCC versus other eligible tissue | Ten patients | Palbociclib AUROC 0.877 |
 | Tumor core minus invasive edge within SCC | Ten paired patients | Mean difference 0.051 |
 
-Single-cell labels describe experimental populations. Spatial AUROC measures agreement with species or histological annotations. Compare retrained ensembles with [task-level estimates](DRAL/reference/benchmark/task_metrics.csv) and individual fits with the [five-seed summary](DRAL/reference/benchmark/table_s7.csv).
+Single-cell labels describe experimental populations. Spatial AUROC measures agreement with species or histological annotations. Compare retrained ensembles with the [method-specific results](DRAL/experiments/review/reference_tables/benchmark.csv).
 
 ## Attribution
 
-DRAL code is available under the [MIT license](LICENSE). Please cite [scDEAL](https://doi.org/10.1038/s41467-022-34277-7), [SCAD](https://doi.org/10.1002/advs.202204113), [SpaRx](https://doi.org/10.1093/bib/bbad338) and the relevant [data providers](docs/DATA_SOURCES.md) when using their work.
+DRAL code is available under the [MIT license](LICENSE). Please cite [scDEAL](https://doi.org/10.1038/s41467-022-34277-7), [SCAD](https://doi.org/10.1002/advs.202204113), [SpaRx](https://doi.org/10.1093/bib/bbad338) [CSGDA](https://doi.org/10.1093/bioinformatics/btag726) and the relevant [data providers](docs/DATA_SOURCES.md) when using their work.
