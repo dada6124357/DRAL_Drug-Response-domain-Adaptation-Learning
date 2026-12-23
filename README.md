@@ -1,6 +1,6 @@
 # DRAL
 
-Drug Response Domain Adaptation Learning (DRAL) transfers drug response signatures from bulk cell lines to single cells and spatial transcriptomes. This repository accompanies **DRAL transfers drug response signatures from bulk cell lines to single cells and spatial transcriptomes**.
+Drug Response Domain Adaptation Learning (DRAL) transfers drug response signatures from bulk cell lines to single cells and spatial transcriptomes. This repository accompanies **DRAL: Domain Adaptation for Drug Response Prediction across Bulk, Single-Cell and Spatial Transcriptomes**.
 
 [Run from source data](#run-from-source-data) · [Verify reference results](#verify-reference-results) · [Data sources and versions](docs/DATA_SOURCES.md)
 
