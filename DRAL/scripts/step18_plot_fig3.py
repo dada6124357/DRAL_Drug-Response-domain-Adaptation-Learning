@@ -12,8 +12,8 @@ def plot_program_trends(ax):
     n = int(trends.n_spots.iloc[0])
     mice = int(trends.n_mice.iloc[0])
     styles = [
-        ("undifferentiated", "Undifferentiated", "o"),
-        ("neuronal", "Neuronal diff.", "s"),
+        ("undifferentiated", "Undifferentiated progenitors", "o"),
+        ("neuronal", "Neuronal-like differentiation", "s"),
         ("cell_cycle", "Cell cycle", "^"),
     ]
     x = np.arange(len(QUINTILES))

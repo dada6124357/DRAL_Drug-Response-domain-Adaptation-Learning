@@ -15,9 +15,9 @@ python -m pip install -r requirements-benchmarks.txt
 python DRAL/scripts/step00_prepare_inputs.py
 ```
 
-Step 00 downloads the [study data](docs/DATA_SOURCES.md) from Sanger, Broad, NCBI GEO, Enrichr and Zenodo. It extracts four xenograft matrices and 16 tissue images. It verifies all 32 study inputs and seven pinned scDEAL, SCAD and SpaRx modules against the sizes and SHA-256 checksums in the [file manifest](docs/inputs.csv). A fresh installation downloads about 2.84 GB and uses about 3 GB of disk space, plus the environment and generated results.
+Step 00 downloads the [study data](docs/DATA_SOURCES.md) from Sanger, Broad, NCBI GEO, Enrichr and Zenodo. It extracts four xenograft matrices and 16 tissue images. It verifies all 32 study inputs and eight pinned scDEAL, SCAD and SpaRx modules against the sizes and SHA-256 checksums in the [file manifest](docs/inputs.csv). A fresh installation downloads about 2.84 GB and uses about 3 GB of disk space, plus the environment and generated results.
 
-The final message should read `Verified 39 files against docs/inputs.csv.` Run `python DRAL/scripts/step00_prepare_inputs.py --check` to check the installation offline. If a download fails, rerun Step 00 to reuse verified files, or use the [direct download links](docs/DATA_SOURCES.md#download-links) and rerun the same command.
+The final message should read `Verified 40 files against docs/inputs.csv.` Run `python DRAL/scripts/step00_prepare_inputs.py --check` to check the installation offline. If a download fails, rerun Step 00 to reuse verified files, or use the [direct download links](docs/DATA_SOURCES.md#download-links) and rerun the same command.
 
 For DRAL alone, add `--skip-models` to Step 00. This prepares all 32 study inputs, including CCLE. Run Step 00 again without that option before comparing methods in Steps 06–10.
 
@@ -48,7 +48,7 @@ For a first run, try `python DRAL/scripts/step04_train_dral.py --task GSE131984`
 
 ### 06–10 · Optional shared-panel comparison
 
-Steps 06–09 reproduce the shared-panel controls for Table S16A. Step 10 draws the historical four-method figure. For the manuscript, continue to Step 11 and run the [five-method benchmark](#figure-2-and-component-comparisons) after the spatial workflow.
+Steps 06–09 reproduce the shared-panel controls for Table S15A. Step 10 draws the historical four-method figure. For the manuscript, continue to Step 11 and run the [five-method benchmark](#figure-2-and-component-comparisons) after the spatial workflow.
 
 <details>
 <summary>Recompute the shared-panel control</summary>

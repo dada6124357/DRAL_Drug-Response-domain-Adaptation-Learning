@@ -20,18 +20,17 @@ def panel(frame, group):
     )
     if group == "A":
         methods = methods.loc[["GSE163836", "GSE140440_DU145", "GSE140440_PC3", "GSE131984"]]
-    order = list(methods.index)
-    labels = [NAMES[k] for k in order]
-    if group == "A":
         bars = (
             subset.groupby(["accession", "method"])
             .AUROC.mean()
             .unstack()
             .loc[["GSE163836", "GSE140440", "GSE131984"]]
         )
-        tags = ["FC-IBC-02", "DU145, PC3", "SUM159", "Mean"]
+        tags = list(bars.index) + ["Mean"]
+        labels = [task.partition("_")[0] for task in methods.index]
     else:
         bars = methods.copy()
+        labels = [NAMES[task] for task in methods.index]
         tags = labels + ["Mean"]
     avg = bars.mean()
     bars.loc["Mean"] = avg
@@ -131,9 +130,9 @@ def plot(frame):
     left = panel(frame, "A")
     right = panel(frame, "B")
     benchmark(a, *left[:2], "A", "Three single-cell studies")
-    benchmark(b, *right[:2], "B", "Seven palbociclib models")
+    benchmark(b, *right[:2], "B", "Seven palbociclib models (GSE298567)")
     heatmap(c, *left[2:], "C", "Change in AUROC", True)
-    heatmap(d, *right[2:], "D", "Change in AUROC", False)
+    heatmap(d, *right[2:], "D", "Change in AUROC (GSE298567)", False)
     handles = [
         Patch(
             facecolor=COLOR[m],

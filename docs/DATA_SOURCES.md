@@ -1,6 +1,6 @@
 # Data sources and file layout
 
-Run [Step 00](../DRAL/scripts/step00_prepare_inputs.py) from the repository root. It reads the [manifest](inputs.csv) and restores 32 input files and seven source files from the three comparator projects. All paths in the manifest start at `DRAL/`. The manifest gives the exact file sizes, SHA-256 digests, image dimensions and sources used here.
+Run [Step 00](../DRAL/scripts/step00_prepare_inputs.py) from the repository root. It reads the [manifest](inputs.csv) and restores 32 input files and eight source files from the three comparator projects. All paths in the manifest start at `DRAL/`. The manifest gives the exact file sizes, SHA-256 digests, image dimensions and sources used here.
 
 ## Download links
 
