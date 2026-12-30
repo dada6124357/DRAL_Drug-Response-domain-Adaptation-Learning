@@ -1,12 +1,13 @@
-"""Plot AUROC and F1 for the single-cell benchmark (Fig. 2)."""
-from benchmark import SCORES
-from config import LINES, PROJECT
+"""Draw the five-method benchmark and component comparisons in Figure 2."""
+from config import PROJECT, TASKS, require
 import numpy as np
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
+from matplotlib.patches import Patch, Rectangle
+from matplotlib.colors import to_rgb
 
 FIG_DIR = PROJECT / "figures"
 
@@ -43,92 +44,193 @@ def save_fig(fig: plt.Figure, stem: str):
     print(f"  Saved {stem}.{{png,pdf,svg}}", flush=True)
 
 
-METHOD_COLORS = {"DRAL": RED, "SpaRx": DARK_GRAY, "SCAD": MID_GRAY, "scDEAL": LIGHT_GRAY}
-COHORT_LABELS = {
-    "GSE163836": "GSE163836\nPaclitaxel\n(Breast)",
-    "GSE131984": "GSE131984\nPalbociclib\n(Breast)",
-    "GSE140440": "GSE140440\nDocetaxel\n(Prostate)",
+METHOD_COLORS = {
+    "DRAL": RED,
+    "SpaRx": DARK_GRAY,
+    "SCAD": MID_GRAY,
+    "scDEAL": LIGHT_GRAY,
+    "CSGDA": "#FAFAFB",
 }
-LINE_LABELS = {"MDAMB361": "MDA-MB-361", "ZR751": "ZR-75-1"}
+ROWS = ["Full DRAL", "Pooled ranks", "Min–max", "No ranking loss", "No diffusion"]
+EXPERIMENTS = ["DRAL", "Pooled", "NoLHRT", "NoRank", "NoKNN"]
+NEUTRAL = np.array(to_rgb("#F3F4F6"))
 
 
-def plot_panel(ax, summary, detail, metric, letter, by_line):
-    label = "F1 score" if metric == "F1" else "AUROC"
-    ax.set_axisbelow(True)
-    ax.grid(axis="y", color=GRID, linewidth=0.6, zorder=0)
-    if by_line:
-        order = sorted(LINES, key=lambda cl: detail.at[("GSE298567_" + cl, "DRAL"), metric], reverse=True)
-        keys = ["GSE298567_" + cl for cl in order]
-        labels = [LINE_LABELS.get(cl, cl) for cl in order] + ["7-model\nMean"]
-        n = int(summary.at[("GSE298567", "DRAL"), "n_eval"])
-        title = f"{letter}  GSE298567 all 7 breast cancer models (palbociclib, n = {n:,})"
-        table = detail
-        x = np.array([0, 1, 2, 3, 4, 5, 6, 7.45])
-        ax.axvspan(6.92, 7.98, color="#F6F7F9", zorder=0)
-        ax.set_xlim(-0.55, 8.05)
-        ax.set_xticks(x, labels, fontsize=7.3, rotation=15, ha="right", rotation_mode="anchor")
+def panel(frame, group):
+    subset = frame.loc[frame.accession.eq("GSE298567") == (group == "B")]
+    methods = subset.pivot(index="task", columns="method", values="AUROC").sort_values(
+        "DRAL", ascending=False, kind="stable"
+    )
+    if group == "A":
+        methods = methods.loc[["GSE163836", "GSE140440_DU145", "GSE140440_PC3", "GSE131984"]]
+        bars = (
+            subset.groupby(["accession", "method"])
+            .AUROC.mean()
+            .unstack()
+            .loc[["GSE163836", "GSE140440", "GSE131984"]]
+        )
+        tags = list(bars.index) + ["Mean"]
+        labels = [task.partition("_")[0] for task in methods.index]
     else:
-        keys = sorted(COHORT_LABELS, key=lambda acc: summary.at[(acc, "DRAL"), metric], reverse=True)
-        labels = [COHORT_LABELS[acc] for acc in keys] + ["3-cohort\nMean"]
-        title = f"{letter}  Multi-cancer single-cell benchmarks ({label})"
-        table = summary
-        x = np.array([0.0, 1.0, 2.0, 3.35])
-        ax.axvspan(2.85, 3.85, color="#F6F7F9", zorder=0)
-        ax.set_xlim(-0.55, 3.92)
-        ax.set_xticks(x, labels, fontsize=7.4)
+        bars = methods.copy()
+        names = subset.drop_duplicates("task").set_index("task")["model"]
+        labels = names.loc[methods.index].tolist()
+        tags = labels + ["Mean"]
+    avg = bars.mean()
+    bars.loc["Mean"] = avg
+    methods.loc["Mean"] = avg
+    return bars, tags, methods, labels + ["Mean"]
 
-    width = 0.19
-    for index, (method, color) in enumerate(METHOD_COLORS.items()):
-        rows = [table.loc[(key, method)] for key in keys]
-        if by_line:
-            rows.append(summary.loc[("GSE298567", method)])
-        values = np.array([row[metric] for row in rows])
-        low = values - np.array([row[metric + "_low"] for row in rows])
-        high = np.array([row[metric + "_high"] for row in rows]) - values
-        # Show an interval for the seven-model mean and a point estimate for the three-study mean.
-        if not by_line:
-            values = np.append(values, values.mean())
-        xpos = x + (index - 1.5) * width
-        ax.bar(xpos, values, width=width * 0.88, color=color, edgecolor="none", label=method, zorder=2)
-        ax.errorbar(xpos[:len(rows)], values[:len(rows)], yerr=np.vstack([low, high]),
-                    fmt="none", ecolor=INK, elinewidth=0.75 if by_line else 0.85,
-                    capsize=1.6 if by_line else 2.0, zorder=3)
 
-        for i, (bx, value) in enumerate(zip(xpos, values, strict=True)):
-            is_mean = i == len(keys)
-            if value == 0:
-                ax.text(bx, 0.018, "0", ha="center", va="bottom", fontsize=7.0, color=color)
-            elif method == "DRAL" and (not by_line or value >= 0.90 or is_mean):
-                upper = value + high[i] if i < len(rows) else value
-                ax.text(bx, upper + (0.016 if by_line else 0.018), f"{value:.3f}",
-                        ha="center", va="bottom", fontsize=7.6 if by_line and is_mean else 7.3,
-                        fontweight="bold", color=RED_TEXT)
+def benchmark(ax, frame, tags, letter, title):
+    x = np.arange(len(frame), dtype=float)
+    x[-1] += 0.17
+    ax.set_xlim(-0.70, x[-1] + 0.55)
+    ax.axvspan(x[-1] - 0.53, x[-1] + 0.52, color="#F3F4F6", lw=0)
+    ax.set_axisbelow(True)
+    ax.grid(axis="y", color=GRID, lw=0.45)
+    for j, method in enumerate(METHOD_COLORS):
+        hatch = "////" if method == "CSGDA" else None
+        edge = "#434951" if hatch else "none"
+        ax.bar(
+            x + (j - 2) * 0.178,
+            frame[method],
+            width=0.166,
+            color=METHOD_COLORS[method],
+            hatch=hatch,
+            edgecolor=edge,
+            lw=0.45,
+            zorder=2,
+        )
+    for i, value in enumerate(frame.DRAL):
+        if value >= 0.70 or i == len(frame) - 1:
+            ax.text(
+                x[i] - 0.35,
+                value + 0.022,
+                f"{value:.3f}",
+                color=RED_TEXT,
+                fontsize=6.6,
+                ha="center",
+                va="bottom",
+                fontweight="bold",
+            )
+    ax.set_ylim(0, 1.14)
+    ax.set_yticks(np.arange(6) * 0.2)
+    ax.set_xticks(x, tags, fontsize=6.8, rotation=26, ha="right", rotation_mode="anchor")
+    ax.tick_params(length=2, pad=2, labelsize=6.7)
+    ax.set_ylabel("AUROC", fontsize=8, labelpad=2)
+    ax.set_title(f"{letter}   {title}", loc="left", fontsize=8.2, weight="bold", pad=4)
+    ax.get_xticklabels()[-1].set_weight("bold")
 
-    ax.set_ylim(0.0, 1.12)
-    ax.set_yticks(np.arange(0.0, 1.01, 0.2))
-    ax.set_ylabel(f"{label} (95% bootstrap CI)")
-    ax.tick_params(axis="x", length=0, pad=4 if by_line else 5)
-    ax.set_title(title, loc="left", fontweight="bold", pad=10)
+
+def heatmap(ax, table, labels, letter, title, show_rows):
+    ax.set_title(f"{letter}   {title}", loc="left", fontsize=8.2, weight="bold", pad=4)
+    mat = table[EXPERIMENTS].to_numpy().T
+    n = mat.shape[1]
+    for i, row in enumerate(mat):
+        for j, val in enumerate(row):
+            delta = val - mat[0, j]
+            tone = np.array(to_rgb("#EB777E" if delta < 0 else "#858E9B"))
+            f = min(1, abs(delta) / 0.20) ** 0.65
+            bg = (1 - f) * NEUTRAL + f * tone
+            label = "0" if abs(delta) < 1e-10 else f"{delta:+.3f}".replace("-", "−")
+            if 1e-10 <= abs(delta) < 0.0005:
+                label = "≈0"
+            if i == 0:
+                bg = to_rgb("#414750")
+                label = f"{val:.3f}"
+            ax.add_patch(
+                Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=bg, edgecolor="white", lw=0.8)
+            )
+            ax.text(
+                j,
+                i,
+                label,
+                ha="center",
+                va="center",
+                color="white" if i == 0 else "#14171B",
+                weight="bold" if i == 0 or j == n - 1 else "normal",
+                fontsize=6.7,
+            )
+    ax.axvline(n - 1.5, color="white", lw=2)
+    ax.set(xlim=(-0.5, n - 0.5), ylim=(len(mat) - 0.5, -0.5))
+    ax.set_xticks(
+        np.arange(n), labels, fontsize=6.7, rotation=26, ha="right", rotation_mode="anchor"
+    )
+    ax.set_yticks(np.arange(len(ROWS)), ROWS if show_rows else [""] * len(ROWS), fontsize=6.8)
+    ax.tick_params(length=0, pad=2)
+    ax.get_xticklabels()[-1].set_weight("bold")
+    for side in ax.spines.values():
+        side.set_visible(False)
+
+
+def plot(frame):
+    plt.rcParams["hatch.linewidth"] = 0.45
+    fig = plt.figure(figsize=(7.35, 5.35), facecolor="white")
+    a = fig.add_axes([0.094, 0.590, 0.323, 0.298])
+    b = fig.add_axes([0.497, 0.590, 0.490, 0.298])
+    c = fig.add_axes([0.113, 0.119, 0.311, 0.318])
+    d = fig.add_axes([0.479, 0.119, 0.508, 0.318])
+    left = panel(frame, "A")
+    right = panel(frame, "B")
+    benchmark(a, *left[:2], "A", "Three single-cell studies")
+    benchmark(b, *right[:2], "B", "Seven palbociclib models (GSE298567)")
+    heatmap(c, *left[2:], "C", "Change in AUROC", True)
+    heatmap(d, *right[2:], "D", "Change in AUROC (GSE298567)", False)
+    handles = [
+        Patch(
+            facecolor=METHOD_COLORS[m],
+            edgecolor="#434951" if m == "CSGDA" else "none",
+            hatch="////" if m == "CSGDA" else None,
+            label=m,
+        )
+        for m in METHOD_COLORS
+    ]
+    fig.legend(
+        handles=handles,
+        loc="upper center",
+        bbox_to_anchor=(0.52, 1.005),
+        frameon=False,
+        ncol=5,
+        columnspacing=2,
+        fontsize=8,
+        handlelength=1.7,
+    )
+    changes = [
+        Patch(facecolor=color, label=name)
+        for color, name in [
+            ("#EB777E", "Lower after ablation"),
+            ("#858E9B", "Higher after ablation"),
+        ]
+    ]
+    fig.legend(
+        handles=changes,
+        loc="lower center",
+        bbox_to_anchor=(0.54, 0.002),
+        frameon=False,
+        ncol=2,
+        fontsize=7.1,
+        handlelength=1.4,
+    )
+    return fig
+
+
+def save_figure(frame, folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    expected = set(METHOD_COLORS).union(EXPERIMENTS)
+    tasks = frame.groupby("task")["method"].agg(set)
+    require(set(tasks.index) == set(TASKS) and all(group == expected for group in tasks),
+            "Incomplete Figure 2 benchmark")
+    require(frame.AUROC.between(0, 1).all(), "Invalid AUROC in Figure 2 benchmark")
+    fig = plot(frame)
+    for ext in ["svg", "pdf", "png"]:
+        fig.savefig(folder / ("Fig2." + ext), dpi=600, facecolor="white")
+    plt.close(fig)
 
 
 def plot_figure2():
-    summary = pd.read_csv(SCORES / "summary.csv").set_index(["accession", "method"], verify_integrity=True)
-    detail = pd.read_csv(SCORES / "task_metrics.csv").set_index(["task", "method"], verify_integrity=True)
-    ab = ("AUROC", "A", "B")
-    cd = ("F1", "C", "D")
-    for stem, panels in [("Fig2_AB", [ab]), ("Fig2_CD", [cd]), ("Fig2", [ab, cd])]:
-        combined = len(panels) == 2
-        fig = plt.figure(figsize=(11.8, 8.6 if combined else 4.5))
-        grid = gridspec.GridSpec(len(panels), 2, left=0.065, right=0.985,
-                                 top=0.905 if combined else 0.81, bottom=0.075 if combined else 0.14,
-                                 width_ratios=[1.0, 1.38], wspace=0.17, hspace=0.40)
-        for row, (metric, left, right) in enumerate(panels):
-            plot_panel(fig.add_subplot(grid[row, 0]), summary, detail, metric, left, by_line=False)
-            plot_panel(fig.add_subplot(grid[row, 1]), summary, detail, metric, right, by_line=True)
-        handles, labels = fig.axes[0].get_legend_handles_labels()
-        fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.52, 0.985),
-                   ncol=4, frameon=False, fontsize=8.8)
-        save_fig(fig, stem)
+    table = PROJECT / "experiments/review/reference_tables/benchmark.csv"
+    save_figure(pd.read_csv(table), FIG_DIR)
 
 
 if __name__ == "__main__":

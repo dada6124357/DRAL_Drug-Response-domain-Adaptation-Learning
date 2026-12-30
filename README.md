@@ -19,7 +19,7 @@ Step 00 downloads the [study data](docs/DATA_SOURCES.md) from Sanger, Broad, NCB
 
 The final message should read `Verified 40 files against docs/inputs.csv.` Run `python DRAL/scripts/step00_prepare_inputs.py --check` to check the installation offline. If a download fails, rerun Step 00 to reuse verified files, or use the [direct download links](docs/DATA_SOURCES.md#download-links) and rerun the same command.
 
-For DRAL alone, add `--skip-models` to Step 00. This prepares all 32 study inputs, including CCLE. Run Step 00 again without that option before comparing methods in Steps 06–10.
+For DRAL alone, add `--skip-models` to Step 00. This prepares all 32 study inputs, including CCLE. Run Step 00 again without that option before running the shared-panel controls or the five-method benchmark.
 
 ### 01–03 · Build the source panels and split the cells
 
@@ -46,9 +46,9 @@ Step 04 fits the expression transform (LHRT) on training or adaptation profiles,
 
 For a first run, try `python DRAL/scripts/step04_train_dral.py --task GSE131984`. Run the full Step 04 before Step 05. The model settings and five seeds are in [config.py](DRAL/scripts/config.py).
 
-### 06–10 · Optional shared-panel comparison
+### 06–09 · Optional shared-panel comparison
 
-Steps 06–09 reproduce the shared-panel controls for Table S15A. Step 10 draws the historical four-method figure. For the manuscript, continue to Step 11 and run the [five-method benchmark](#figure-2-and-component-comparisons) after the spatial workflow.
+Steps 06–09 reproduce the shared-panel controls for Table S15A.
 
 <details>
 <summary>Recompute the shared-panel control</summary>
@@ -61,6 +61,14 @@ python DRAL/scripts/step09_compare_models.py
 ```
 
 </details>
+
+### 10 · Draw Figure 2 from the reference results
+
+```bash
+python DRAL/scripts/step10_plot_fig2.py
+```
+
+Step 10 uses the included [five-method results](DRAL/experiments/review/reference_tables/benchmark.csv) to plot the AUROCs and component comparisons. To draw the figure from new fits, follow the [benchmark workflow](#figure-2-and-component-comparisons) after Step 16.
 
 ### 11–12 · Test Hallmark enrichment and draw Figure 3A
 
@@ -95,7 +103,7 @@ python DRAL/scripts/step19_plot_fig4_fig5.py
 python DRAL/scripts/plot_supplementary.py
 ```
 
-Step 16 joins tissue annotations to the predictions. It calculates section AUROCs and averages repeated sections within each patient before estimating cohort means and bootstrap intervals. Step 17 estimates program trends within mice and paired regional differences within patients. Step 18 combines the Step 11 and Step 17 results. Step 19 and the supplementary script use the original H&E images.
+Step 16 joins tissue annotations to the predictions. It calculates section AUROCs and averages repeated sections within each patient before estimating cohort means and bootstrap intervals. Step 17 ranks genes within tumor regions after adjustment for total human UMI counts. It averages section correlations within each subject before calculating the cohort mean (Table S8). In oral carcinoma, it compares the tumor core with the invasive edge and the squamous compartment with non-epithelial tissue (Table S10). If your spatial inputs predate the human UMI column, repeat Step 14 before Step 17. Step 18 combines the Step 11 and Step 17 results. Step 19 and the supplementary script use the original H&E images.
 
 **Check**  Look in `DRAL/results/spatial/` for 80 section-level AUROCs and in `DRAL/results/biology/` for the two paired tests. The plots appear in `DRAL/figures/` when you run the plotting steps.
 
@@ -109,11 +117,11 @@ From the repository root, run the following commands on CPU with the included te
 
 ```bash
 python -m pip install -r requirements.txt
-python DRAL/scripts/check_reference.py
+python DRAL/scripts/check_reference.py --plot
 python DRAL/experiments/review/check_revision.py
 ```
 
-The first command after installation checks the shared-panel controls and spatial results. The last command recomputes AUROC, AP and F1 for 99 task–method combinations on 3,402 cells and redraws Figure 2 in `DRAL/experiments/review/figures/reference/`.
+The first command after installation checks the shared-panel controls, the spatial results and the Hallmark enrichment statistics. It writes Figures 2 and 3 to `DRAL/figures/reference/`. The last command verifies the bulk comparator AUROCs (Table S15D), recomputes AUROC, AP and F1 for 99 task–method combinations on 3,402 cells and redraws Figure 2 in `DRAL/experiments/review/figures/reference/`.
 
 | Endpoint | Unit | DRAL result |
 | --- | --- | --- |
@@ -127,4 +135,4 @@ Single-cell labels describe experimental populations. Spatial AUROC measures agr
 
 ## Attribution
 
-DRAL code is available under the [MIT license](LICENSE). Please cite [scDEAL](https://doi.org/10.1038/s41467-022-34277-7), [SCAD](https://doi.org/10.1002/advs.202204113), [SpaRx](https://doi.org/10.1093/bib/bbad338) [CSGDA](https://doi.org/10.1093/bioinformatics/btag726) and the relevant [data providers](docs/DATA_SOURCES.md) when using their work.
+DRAL code is available under the [MIT license](LICENSE). Please cite [scDEAL](https://doi.org/10.1038/s41467-022-34277-7), [SCAD](https://doi.org/10.1002/advs.202204113), [SpaRx](https://doi.org/10.1093/bib/bbad338), [CSGDA](https://doi.org/10.1093/bioinformatics/btag726) and the relevant [data providers](docs/DATA_SOURCES.md) when using their work.

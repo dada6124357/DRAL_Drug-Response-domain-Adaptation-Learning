@@ -3,7 +3,7 @@ from config import (SPLIT_SEED, SECTIONS, SEEDS, SPATIAL, SPATIAL_INFO, SPATIAL_
                     load_patients, read, require)
 import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, roc_auc_score
+from sklearn.metrics import roc_auc_score
 
 KEYS = ["dataset", "section", "barcode"]
 PATIENTS = load_patients()
@@ -83,20 +83,8 @@ def evaluate(frame):
                     stages[f"{stage}_AUROC"] = roc_auc_score(truth, valid[f"{method}_{stage}"])
             rows.append(dict(dataset=ds, section=sec, method=method, in_tissue=len(group),
                              evaluated=len(valid), positive=int(truth.sum()),
-                             **stages,
-                             AUROC=roc_auc_score(truth, scores),
-                             AUPRC=average_precision_score(truth, scores),
-                             positive_mean=scores[truth == 1].mean(),
-                             negative_mean=scores[truth == 0].mean(),
-                             mean_difference=scores[truth == 1].mean() - scores[truth == 0].mean()))
-    by = pd.DataFrame(rows)
-    macro = by.groupby(["dataset", "method"], sort=False).agg(
-        sections=("section", "size"), in_tissue=("in_tissue", "sum"), evaluated=("evaluated", "sum"),
-        positive=("positive", "sum"), raw_ensemble_AUROC=("raw_ensemble_AUROC", "mean"),
-        local_score_AUROC=("local_score_AUROC", "mean"), AUROC=("AUROC", "mean"), AUPRC=("AUPRC", "mean"),
-        positive_mean=("positive_mean", "mean"), negative_mean=("negative_mean", "mean"),
-        mean_difference=("mean_difference", "mean")).reset_index()
-    return by, macro
+                             **stages, AUROC=roc_auc_score(truth, scores)))
+    return pd.DataFrame(rows)
 
 
 def bootstrap_mean_ci(values):
@@ -129,19 +117,10 @@ def summarize_auroc(by):
 
 def main():
     frame = attach_annotations(frozen_scores())
-    by, macro = evaluate(frame)
+    by = evaluate(frame)
     require(len(by) == sum(map(len, SECTIONS.values())) * len(METHODS), "Missing section metrics")
-    tumor = by.loc[by.method.isin(SPATIAL_SOURCES)].pivot(
-        index=["dataset", "section"], columns="method", values="positive_mean")
-    order = [(ds, section) for ds, sections in SECTIONS.items() for section in sections]
-    tumor = tumor.loc[order, list(SPATIAL_SOURCES)]
-    require(np.isfinite(tumor).all().all(), "Missing tumor score")
-    tumor.to_csv(SPATIAL / "tumor_scores_by_section.csv")
-    tumor.groupby(level="dataset").mean().to_csv(SPATIAL / "tumor_scores_macro.csv")
     frame.to_csv(SPATIAL / "spot_scores.csv.gz", index=False)
     by.to_csv(SPATIAL / "tissue_metrics_by_section.csv", index=False)
-    macro.to_csv(SPATIAL / "tissue_metrics_section_macro.csv", index=False)
-    print(macro.round(4).to_string(index=False))
     summarize_auroc(by)
 
 

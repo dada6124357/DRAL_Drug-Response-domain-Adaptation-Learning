@@ -1,51 +1,84 @@
-"""Summarize tumor programs and patient-level regional differences."""
+"""Test UMI-adjusted tumor Hallmark enrichment and paired tissue differences."""
+import sys
 import config as cfg
 import pandas as pd
 import numpy as np
-from scipy.stats import spearmanr, wilcoxon
+from scipy import sparse
+from scipy.stats import rankdata, wilcoxon
+from step11_hallmark_enrichment import N_QUERY, REFERENCE, load_hallmark_gmt_fixed, run_ora
 from step16_evaluate_spatial import PATIENTS, bootstrap_mean_ci
 
+sys.path.insert(0, str(cfg.PROJECT / "src/dral"))
+from panel_normalization import normalize_panel_umi
+
 BIO = cfg.OUT / "biology"
-PROGRAMS = cfg.SPATIAL_INFO / "evaluation/E_MTAB_11720"
-SIGNATURES = ["undifferentiated", "neuronal", "cell_cycle"]
-QUINTILES = ["Q1", "Q2", "Q3", "Q4", "Q5"]
 SQUAMOUS_LABEL = "SCC and squamous epithelium"
 OTHER = "Non-epithelial"
 SQUAMOUS = {"SCC", "Non-cancerous Mucosa", "Keratin"}
 
 
-def xenograft(frame):
-    human = frame.loc[frame.eligible & frame.truth.eq(1)]
-    cfg.require(len(human) == 7424 and human.tissue_annotation.eq("human").all(), "Human spot count")
-    rows = []
-    curves = []
-    cfg.require(set(human.section) == set(cfg.SECTIONS["E-MTAB-11720"]), "Xenograft mice")
-    for sec, group in human.groupby("section"):
-        programs = pd.read_csv(PROGRAMS / f"{sec}_programs.csv")
-        labels = pd.read_csv(cfg.SPATIAL_INFO / f"evaluation/E_MTAB_11720/{sec}.csv")
-        data = group.merge(programs, on="barcode", how="left", validate="one_to_one")
-        data = data.merge(labels, on="barcode", how="left", validate="one_to_one")
-        cfg.require(data.species.eq("human").all() and data.treatment.nunique() == 1, sec)
-        cfg.require(np.isfinite(data[["Palbociclib", *SIGNATURES]]).all().all(), sec)
-        bins = pd.qcut(data.Palbociclib, 5, labels=QUINTILES)
-        curve = data.groupby(bins, observed=True)[SIGNATURES].mean().loc[QUINTILES]
-        cfg.require(np.isfinite(curve).all().all(), f"Missing quintile for {sec}")
-        curves.append(curve)
-        row = dict(section=sec, arm=data.treatment.iloc[0], n_human_spots=len(data),
-                   dral_mean=data.Palbociclib.mean())
-        for key in SIGNATURES:
-            row["rho_" + key] = spearmanr(data.Palbociclib, data[key]).statistic
-        rows.append(row)
-    table = pd.DataFrame(rows)
-    cfg.require(len(table) == 4 and table.notna().all().all(), "Program correlations")
+def partial_correlations(expression, scores, umi):
+    """Partial Spearman correlations within one section using average ranks for ties."""
+    x = rankdata(expression, axis=0)
+    y = rankdata(scores)
+    z = rankdata(umi)
+    x -= x.mean(axis=0)
+    y -= y.mean()
+    z -= z.mean()
+    cfg.require(np.isfinite(z @ z) and z @ z > 0, "Human UMI ranks must vary")
+    direction = z / np.linalg.norm(z)
+    x -= np.outer(direction, direction @ x)
+    y -= direction * (direction @ y)
+    norm = np.linalg.norm(x, axis=0) * np.linalg.norm(y)
+    cfg.require(np.isfinite(norm).all() and norm.max() > 0, "Invalid partial ranks")
+    return np.divide(y @ x, norm, out=np.zeros(x.shape[1]), where=norm > 0)
 
-    # Weight mice equally. Each correlation uses all human tumor spots from one mouse.
-    trends = pd.concat(curves).groupby(level=0, observed=True).mean().loc[QUINTILES].T.rename_axis("program")
-    trends["median_rho"] = [table["rho_" + key].median() for key in SIGNATURES]
-    trends["n_spots"] = len(human)
-    trends["n_mice"] = len(table)
-    cfg.require(np.isfinite(trends).all().all(), "Program trends")
-    return table, trends
+
+def tumor_rankings(scores):
+    folder = cfg.SPATIAL / "inputs"
+    genes = np.load(folder / "Palbociclib_genes.npy").astype(str)
+    cfg.require(len(set(genes)) == cfg.N_GENES == len(genes), "Palbociclib gene panel")
+    cohorts = []
+    for dataset, sections in cfg.SECTIONS.items():
+        tumor_label = "human" if dataset == "E-MTAB-11720" else "SCC"
+        patients = []
+        total = 0
+        for section in sections:
+            path = folder / dataset / section
+            spots = pd.read_csv(path / "spots.csv").set_index("barcode", verify_integrity=True)
+            cfg.require("human_umi" in spots, "Run Step 14 to record total human UMI counts.")
+            rows = scores.loc[scores.dataset.eq(dataset) & scores.section.eq(section)]
+            cfg.require(len(rows) == len(spots), section)
+            data = rows.set_index("barcode", verify_integrity=True).loc[spots.index]
+            tumor = data.eligible & data.truth.eq(1)
+            cfg.require(tumor.equals(data.tissue_annotation.eq(tumor_label)), section)
+            total += int(tumor.sum())
+            counts = sparse.load_npz(path / "Palbociclib.npz")[tumor.to_numpy()]
+            x = normalize_panel_umi(counts.toarray())
+            rho = partial_correlations(x, data.loc[tumor, "Palbociclib"], spots.loc[tumor, "human_umi"])
+            subject = section if dataset == "E-MTAB-11720" else PATIENTS[section]
+            patients.append(pd.Series(rho, index=genes, name=subject))
+        by_subject = pd.concat(patients, axis=1).T.groupby(level=0).mean()
+        expected = (7424, 4) if dataset == "E-MTAB-11720" else (15395, 10)
+        cfg.require((total, len(by_subject)) == expected, dataset)
+        mean = by_subject.mean(axis=0)
+        cohorts.append(pd.DataFrame(dict(dataset=dataset, gene=genes, rho=mean.loc[genes].to_numpy())))
+    return pd.concat(cohorts, ignore_index=True)
+
+
+def spatial_enrichment(rankings, sets):
+    results = []
+    for dataset, group in rankings.groupby("dataset"):
+        genes = group.sort_values(["rho", "gene"], ascending=[False, True]).gene
+        background = set(genes)
+        cfg.require(len(background) == cfg.N_GENES == len(genes), dataset)
+        for direction, query in [("top", genes.head(N_QUERY)), ("low", genes.tail(N_QUERY))]:
+            table = run_ora(set(query), background, sets, f"{dataset}_umi_{direction}")
+            table["dataset"] = dataset
+            table["direction"] = direction
+            table["leading"] = table.fdr.lt(0.05) & table.fdr.eq(table.fdr.min())
+            results.append(table)
+    return pd.concat(results, ignore_index=True)
 
 
 def region_means(data, field):
@@ -112,11 +145,8 @@ def oral(frame):
 
 def regional_tables(scores):
     cfg.require(not scores.duplicated(["dataset", "section", "barcode"]).any(), "Spot keys")
-    mice, trends = xenograft(scores.loc[scores.dataset.eq("E-MTAB-11720")])
     core, detail, summary, tests = oral(scores.loc[scores.dataset.eq("GSE208253")])
     return {
-        "emtab11720_intra_tumor_summary.csv": mice,
-        "emtab11720_program_trends.csv": trends.reset_index(),
         "gse208253_scc_core_vs_edge.csv": core.reset_index(),
         "gse208253_pathology_by_patient.csv": detail.reset_index(),
         "gse208253_pathology_breakdown.csv": summary.reset_index(),
@@ -127,6 +157,12 @@ def regional_tables(scores):
 def main():
     BIO.mkdir(exist_ok=True, parents=True)
     scores = pd.read_csv(cfg.SPATIAL / "spot_scores.csv.gz")
+    sets = load_hallmark_gmt_fixed(REFERENCE / "MSigDB_Hallmark_2020.gmt")
+    rankings = tumor_rankings(scores)
+    ora = spatial_enrichment(rankings, sets)
+    rankings.to_csv(BIO / "spatial_hallmark_ranks.csv", index=False)
+    ora.to_csv(BIO / "spatial_hallmark.csv", index=False)
+    print(ora.loc[ora.fdr < 0.05, ["dataset", "direction", "pathway", "overlap_n", "fdr"]])
     for name, table in regional_tables(scores).items():
         table.to_csv(BIO / name, index=False)
         print(name, table.round(6).to_string(index=False), sep="\n")

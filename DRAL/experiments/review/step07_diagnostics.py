@@ -1,10 +1,8 @@
 """Post-fit diagnostics only. Scores are always oriented toward source sensitivity."""
 
-from itertools import product
 from common import cfg, np, pd, ROOT, scorepath
 from benchmark import standardize
 from sklearn.metrics import roc_auc_score as auc
-from scipy.stats import spearmanr
 from step04_train_dral import LowRankHurdleRankTransform, NeighborhoodConsensus
 from sklearn.preprocessing import MinMaxScaler
 
@@ -29,7 +27,6 @@ def spatial():
                 "local": auc(d.truth, d[drug + "_local_score"]),
                 "context": auc(d.truth, expr),
                 "final": auc(d.truth, d[drug]),
-                "rho_palbo": spearmanr(d.Palbociclib, d[drug]).statistic,
             }
             sections.append(row)
     s = pd.DataFrame(sections)
@@ -38,14 +35,8 @@ def spatial():
     u.to_csv(OUT / "spatial_subjects.csv", index=False)
     rows = []
     for (ds, drug), v in u.groupby(["dataset", "drug"]):
-        diffs = v.final.to_numpy() - 0.5
-        # Enumerate direction changes on independent subjects, preserving magnitudes.
-        null = np.array(list(product([-1, 1], repeat=len(v)))) @ diffs / len(v)
-        p = (np.abs(null) >= abs(diffs.mean()) - 1e-12).mean()
-        values = v[["consensus", "local", "context", "final", "rho_palbo"]].mean().to_dict()
-        rows.append(
-            dict(dataset=ds, drug=drug, **values, n=len(v), above=int((diffs > 0).sum()), p=p)
-        )
+        values = v[["consensus", "local", "context", "final"]].mean().to_dict()
+        rows.append(dict(dataset=ds, drug=drug, **values, n=len(v), above=int(v.final.gt(0.5).sum())))
     summary = pd.DataFrame(rows)
     print(summary.round(5).to_string(index=False))
     summary.to_csv(OUT / "spatial_summary.csv", index=False)

@@ -2,38 +2,27 @@
 import config as cfg
 import numpy as np
 import pandas as pd
-from step17_spatial_biology import BIO, OTHER, QUINTILES, SQUAMOUS_LABEL
+from step17_spatial_biology import BIO, OTHER, SQUAMOUS_LABEL
 from step10_plot_fig2 import DARK_GRAY, FIG_DIR, GRID, INK, LIGHT_GRAY, RED, RED_TEXT, plt, save_fig
 from step12_plot_fig3a import plot_fig3a
 
 
-def plot_program_trends(ax):
-    trends = pd.read_csv(BIO / "emtab11720_program_trends.csv", index_col="program")
-    n = int(trends.n_spots.iloc[0])
-    mice = int(trends.n_mice.iloc[0])
-    styles = [
-        ("undifferentiated", "Undifferentiated progenitors", "o"),
-        ("neuronal", "Neuronal-like differentiation", "s"),
-        ("cell_cycle", "Cell cycle", "^"),
-    ]
-    x = np.arange(len(QUINTILES))
-    for program, name, marker in styles:
-        row = trends.loc[program]
-        values = row[QUINTILES].to_numpy()
-        # Highlight Q3 through Q5, with the segment from Q2 to Q3 in gray.
-        ax.plot(x[:3], values[:3], marker=marker, color=DARK_GRAY, linewidth=1.8, markersize=5,
-                markevery=[0, 1], label=f"{name} (median ρ = {row.median_rho:.3f})")
-        ax.plot(x[2:], values[2:], marker=marker, color=RED, linewidth=1.8, markersize=5)
-    ax.set_xticks(x, ["Q1\n(Low)", "Q2", "Q3", "Q4", "Q5\n(High)"])
-    ax.set_xlim(-.25, 4.25)
-    ax.set_ylim(0, max(.43, trends[QUINTILES].max().max() * 1.15))
-    ax.set_yticks(np.arange(0, .41, .1))
-    ax.set_xlabel("Within-mouse DRAL score quintile")
-    ax.set_ylabel("Mean program score across mice\n(human tumor spots only)")
-    ax.set_title("B  E-MTAB-11720 intra-tumor program trends", loc="left", fontweight="bold", pad=10)
-    ax.legend(loc="upper left", fontsize=7.4, frameon=False, handlelength=2)
-    ax.text(.97, .06, f"{mice} mice · {n:,} spots", transform=ax.transAxes,
-            ha="right", fontsize=7.6, color=INK)
+def plot_spatial(ax, table):
+    data = table.loc[table["leading"]].copy()
+    data = data.sort_values(["fdr", "pathway"], ascending=False)
+    cfg.require(len(data) and data.fdr.between(0, .05, inclusive="neither").all(), "No leading set")
+    labels = []
+    for row in data.itertuples(index=False):
+        name = row.pathway.replace("Myc ", "MYC ").replace("Interferon Gamma", "Interferon-γ")
+        labels.append(f"{row.dataset} · Palbociclib ({row.direction}-{row.query_n})\n{name}")
+    scores = -np.log10(data.fdr.to_numpy())
+    y = np.arange(len(data))
+    ax.barh(y, scores, color=RED, height=.56 * len(data) / 4, edgecolor="none", zorder=2)
+    ax.set_yticks(y, labels, fontsize=8)
+    ax.set_xlim(0, max(scores) * 1.06)
+    ax.set_ylim(-.55, len(y) - .45)
+    ax.set_xlabel("−log₁₀(BH FDR)")
+    ax.set_title("B  Spatial Hallmark enrichment", loc="left", weight="bold", pad=10)
 
 
 def plot_core_edge(ax, test):
@@ -88,11 +77,13 @@ def main():
     fig.subplots_adjust(left=.182, right=.978, top=.94, bottom=.08, hspace=.47, wspace=.69)
     for ax in [b, c, d]:
         ax.set_axisbelow(True)
-        ax.grid(axis="x" if ax is not b else "y", color=GRID, linewidth=.6)
+        ax.grid(axis="x", color=GRID, linewidth=.6)
     a.tick_params(axis="y", length=0, pad=5)
     plot_fig3a(a, ora)
     a.text(.5, -.245, "All FDR < 0.05", ha="center", transform=a.transAxes, fontsize=8, color=INK)
-    plot_program_trends(b)
+    plot_spatial(b, pd.read_csv(BIO / "spatial_hallmark.csv"))
+    b.tick_params(axis="y", length=0, pad=5)
+    b.text(.5, -.245, "All FDR < 0.05", ha="center", transform=b.transAxes, fontsize=8, color=INK)
     tests = pd.read_csv(BIO / "gse208253_paired_tests.csv", index_col="panel")
     for ax in (c, d):
         ax.tick_params(axis="both", length=0, pad=5)

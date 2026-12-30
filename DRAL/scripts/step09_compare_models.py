@@ -126,16 +126,10 @@ def main():
                             n_eval=group.n_eval.sum(), **means, **interval(boot)))
     summary = pd.DataFrame(summary)
     detail.to_csv(SCORES / "task_metrics.csv", index=False)
-    runs = pd.DataFrame(seeds)
-    runs.to_csv(SCORES / "seed_metrics.csv", index=False)
-    aggregate = runs.groupby(["task", "method"], sort=False)[["AUROC", "F1"]].agg(["mean", "std"])
-    aggregate.columns = ["AUROC_mean", "AUROC_sd", "F1_mean", "F1_sd"]
-    aggregate.to_csv(SCORES / "shared_panel_seed_summary.csv")
+    pd.DataFrame(seeds).to_csv(SCORES / "seed_metrics.csv", index=False)
     pd.concat(predictions, ignore_index=True).to_csv(SCORES / "cell_predictions.csv", index=False)
     summary.to_csv(SCORES / "summary.csv", index=False)
     print(summary.round(5).to_string(index=False))
-    print("Macro across cohorts")
-    print(summary.groupby("method")[list(METRICS)].mean().round(5))
 
 
 if __name__ == "__main__":

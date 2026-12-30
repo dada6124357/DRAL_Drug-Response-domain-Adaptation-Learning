@@ -3,9 +3,11 @@ import argparse
 
 import numpy as np
 import pandas as pd
+from scipy.stats import hypergeom
 from sklearn.metrics import average_precision_score, f1_score, roc_auc_score
 
-from config import PROJECT, SECTIONS, TASKS, require
+from step11_hallmark_enrichment import N_QUERY, bh_fdr
+from config import N_GENES, PROJECT, SECTIONS, TASKS, require
 from step09_compare_models import METHODS as CELL_METHODS
 from step16_evaluate_spatial import METHODS, PATIENTS, bootstrap_mean_ci
 from step17_spatial_biology import regional_tables
@@ -40,6 +42,31 @@ def check_cells():
     print("Confirmed 44 task-method results and 16 study-method means.")
 
 
+def check_hallmark():
+    """Verify the gene counts, enrichment probabilities and plotted terms in Table S8."""
+    biology = REF / "biology"
+    ranks = pd.read_csv(biology / "spatial_hallmark_ranks.csv")
+    terms = pd.read_csv(biology / "spatial_hallmark.csv", float_precision="round_trip")
+    require(set(ranks.dataset) == set(SECTIONS) == set(terms.dataset), "Spatial cohorts")
+    for dataset, table in ranks.groupby("dataset"):
+        ordered = table.sort_values(["rho", "gene"], ascending=[False, True])
+        require(ordered.gene.nunique() == len(ordered) == N_GENES, dataset)
+        for direction, query in [("top", ordered.head(N_QUERY)), ("low", ordered.tail(N_QUERY))]:
+            rows = terms.loc[(terms.dataset == dataset) & (terms.direction == direction)]
+            require(rows.pathway.nunique() == len(rows) == 49, "Hallmark term count")
+            require(rows.bg_n.eq(N_GENES).all() and rows.query_n.eq(N_QUERY).all(), "Gene counts")
+            genes = set(query.gene)
+            for row in rows.itertuples():
+                hits = set(row.genes.split(";")) if pd.notna(row.genes) else set()
+                require(len(hits) == row.overlap_n and hits <= genes, row.pathway)
+            p = hypergeom.sf(rows.overlap_n - 1, N_GENES, rows.term_in_bg_n, N_QUERY)
+            q = bh_fdr(p)
+            np.testing.assert_allclose(rows.pvalue, p, rtol=1e-10, atol=0)
+            np.testing.assert_allclose(rows.fdr, q, rtol=1e-10, atol=0)
+            np.testing.assert_array_equal(rows.leading, (q == q.min()) & (q < 0.05))
+    print(f"Verified {len(terms)} spatial Hallmark tests (Table S8).")
+
+
 def check_tissue():
     directory = REF / "spatial"
     scores = pd.read_csv(directory / "spot_scores.csv.gz", float_precision="round_trip")
@@ -71,18 +98,19 @@ def check_tissue():
     for name, observed in regional_tables(scores).items():
         expected_table = pd.read_csv(REF / "biology" / name)
         pd.testing.assert_frame_equal(observed, expected_table, atol=1e-10, rtol=0, check_names=False)
-    print("Confirmed 80 section AUROCs, subject means and intervals, mouse trends and both paired tests.")
+    print("Confirmed 80 section AUROCs, subject means and intervals, and patient-level comparisons for Fig. 3C and D.")
 
 
 def plot_reference(with_images):
     import step10_plot_fig2 as fig2
-    import step18_plot_fig3 as fig3
+
     target = PROJECT / "figures/reference"
-    target.mkdir(parents=True, exist_ok=True)
-    fig2.SCORES = REF / "benchmark"
-    fig2.FIG_DIR = fig3.FIG_DIR = target
-    fig3.BIO = REF / "biology"
+    fig2.FIG_DIR = target
     fig2.plot_figure2()
+
+    import step18_plot_fig3 as fig3
+    fig3.FIG_DIR = target
+    fig3.BIO = REF / "biology"
     fig3.main()
     if with_images:
         import step19_plot_fig4_fig5 as maps
@@ -100,5 +128,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     check_cells()
     check_tissue()
+    check_hallmark()
     if args.plot or args.with_images:
         plot_reference(args.with_images)

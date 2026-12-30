@@ -46,7 +46,7 @@ def panel_from_h5(h5, expected, genes, xenograft):
                                    shape=(len(genes), len(symbols)))
     matrix = (projection @ full).T.tocsr()
     total = np.asarray(full[hg].sum(axis=0)).ravel()
-    markers = {}
+    markers = {"human_umi": total}
     tissue = "E-MTAB-11720" if xenograft else "GSE208253"
     programs = {"proliferation": PROLIFERATION, "tumor_markers": MARKERS[tissue]}
     require(set(MARKERS[tissue]).issubset(symbols[hg]), f"Missing tumor markers: {tissue}")

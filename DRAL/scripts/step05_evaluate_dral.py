@@ -80,7 +80,6 @@ def main():
     summary.to_csv(OUT / "summary.csv", index=False)
     print(detail.round(5).to_string(index=False))
     print(summary.round(5).to_string(index=False))
-    print("Macro across cohorts", summary[["AUROC", "AP", "F1"]].mean().round(5).to_dict())
 
 
 if __name__ == "__main__":

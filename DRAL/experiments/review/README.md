@@ -1,6 +1,6 @@
 # DRAL method comparisons and spatial controls
 
-This extension reproduces the method-specific single-cell comparisons, component analyses, sensitivity checks and spatial controls in the revised manuscript. The original reference benchmark in release data-v1 used a shared gene panel. The revised Fig. 2 and Tables S5–S6 and S12–S15 use the extension.
+This workflow reproduces the five-method benchmark, component analyses, sensitivity checks and spatial controls in Figure 2 and Tables S5–S6 and S12–S15.
 
 Run the commands below from the repository root after completing the [core workflow](../../../README.md) through Step 05 and Steps 13–16. Include the comparator downloads in Step 00. The shared-panel results for Table S15A are provided in the reference files. For a new configuration, start with a fresh copy because completed seed files are reused.
 
@@ -33,9 +33,10 @@ The remaining steps and output paths in this guide are relative to `DRAL/experim
 - `tables/benchmark.csv`, `group_metrics.csv`, `by_study.csv` and `seed_metrics.csv` contain the ensemble results, macro means and individual fits. Table S6 reports the mean and sample standard deviation of AUROC and F1 across five fits per model and method. The two summary rows use the group means in `single_run_means.csv`, weighting studies or breast cancer models equally. Table S12C uses `seed_metrics.csv` for the mean AUROC per model and variant. The no-diffusion analysis reuses the five fitted models for each task.
 - `tables/scaling_diagnostic.csv` holds the MCF7 and BT474 graph swaps. The Before column uses the original classifier probabilities. LHRT and MinMax identify the graphs applied to the same probabilities. Seed 0 denotes the ensemble.
 - `tables/seed_diagnostics.csv` uses seed 0 to identify the ensemble. Table S13A uses the five four-run subsets in `loo.csv`. Tables S13B and S13C report individual runs and graph swaps from `seed_diagnostics.csv` and `scaling_diagnostic.csv`, respectively. Higher scores always indicate the source-sensitive class.
-- `tables/spatial_summary.csv` contains subject-averaged AUROCs by stage. The optional descriptive sign-flip calculation enumerates all directions for subject deviations from 0.5. Leave-one-subject-out training sets overlap. The paper reports the observed directions and simulations. `random_spatial_means.csv` contains the 200 random-score replicates. `sparx_subjects.csv` records separate within-section SpaRx estimates.
+- `tables/spatial_summary.csv` reports mean AUROCs across subjects at each stage and the number of subjects with a final AUROC above 0.5 (Table S14A). `random_spatial_means.csv` contains the 200 random-score replicates. `sparx_subjects.csv` records separate within-section SpaRx estimates.
 - `tables/alternative_settings.csv` contains the shared-panel results for scDEAL, SCAD and SpaRx used in Table S15A. `graph_check.csv` records the selected graphs for bulk training, bulk validation, target adaptation and target evaluation. Edge counts exclude self-loops and count both directions.
 - `reference_tables` contains the submitted numerical summaries and ensemble predictions. Recalculated values go to `tables`. The reference check draws the revised Fig. 2 separately from any newly trained results.
+- For Table S15D, `check_revision.py` reads `bulk_ensemble.csv.gz` (mean sensitive-class scores from five fits per test line), calculates AUROC by task and averages the task AUROCs within each study. It checks these results against `bulk_auroc.csv`. The two scDEAL columns use its pretrained bulk predictor with scaling fitted on all bulk lines or training lines only. The check starts from the saved scores.
 
 ## Protocol
 
